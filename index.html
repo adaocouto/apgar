@@ -1,6 +1,6 @@
 <!-- NomeDoApp = "Cálculo do APGAR" -->
-<!-- AndroidVersionName = "1.014.11.01"; VersionName = "1.014.11.01" -->
-<!-- AndroidVersionCode = "262930740"; VersionCode = "262930740"; Timestamp = "2026-10-29T11:21:06-03:00" -->
+<!-- AndroidVersionName = "1.15.11.08"; VersionName = "1.15.11.08" -->
+<!-- AndroidVersionCode = "263122227"; VersionCode = "263122227"; Timestamp = "2026-11-08T22:27:32-03:00" -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -40,6 +40,7 @@
       color:var(--texto);
       min-height:100vh;
       padding:24px 16px 48px;
+      line-height:1.45;
     }
 
     .wrapper{
@@ -52,7 +53,7 @@
 
     header{
       text-align:center;
-      margin-bottom:6px;
+      margin-bottom:0;
     }
 
     header h1{
@@ -117,7 +118,7 @@
       border:1.5px solid var(--borda);
       border-radius:12px;
       padding:14px;
-      background:linear-gradient(180deg,#fff,#f8fbff);
+      background:#fff;
     }
 
     .tempo-header{
@@ -194,13 +195,19 @@
 
     /* Campos ainda não preenchidos: azul um pouco mais intenso que o fundo da página. */
     .campo select.is-unselected{
-      background:#C7DDF8;
-      border-color:#8FB5E4;
+      background:#FEF9C3;
+      border-color:#FDE047;
+       border-width:1.5px;
     }
 
     .campo select:focus{
       outline:none;
       border-color:var(--azul-med);
+      box-shadow:0 0 0 2px #DBEAFE;
+    }
+    .campo select:focus-visible{
+      outline:3px solid var(--azul-med);
+      outline-offset:2px;
     }
 
     .interpretacao{
@@ -313,7 +320,7 @@
     }
   
     .espaco-antes-titulo{
-      height:1em;
+      height:0;
     }
   
     /* Cabeçalho: cartão de título equivalente ao hero do Ballard. */
@@ -337,14 +344,8 @@
       max-width:64ch;
     }
 
-    .acoes-superior {
-      justify-content: center;
-      margin-top: 14px;
-      margin-bottom: 0;
-    }
-
     #secaoResumo{
-      background:linear-gradient(180deg,#ffffff 0%,#eff6ff 100%);
+      background:#ffffff;
     }
     .resumo-item{
       background:#FFF4CC;
@@ -384,8 +385,6 @@
       text-align:left;
       overflow:hidden;
     }
-    /* Aproxima exclusivamente Referências e Aviso Legal. */
-    #referencesDetails + #legalDetails{margin-top:-10px}
     .legal-disclaimer > summary{
       list-style:none;
       cursor:pointer;
@@ -408,6 +407,28 @@
       font-weight:800;
     }
     .legal-disclaimer[open] > summary::after{content:'−'}
+    .privacy-policy-link{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:11px 13px;
+      text-decoration:none;
+      font-size:.78rem;
+      font-weight:700;
+      color:#5c6f87;
+    }
+    .privacy-policy-link svg{
+      width:16px;
+      height:16px;
+      flex:0 0 16px;
+      fill:none;
+      stroke:#7b8da0;
+      stroke-width:2;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+    .privacy-policy-link:focus-visible{outline:3px solid var(--azul-med);outline-offset:2px}
     .legal-disclaimer-content{
       padding:0 13px 12px;
       border-top:1px solid #edf2f7;
@@ -426,43 +447,6 @@
 
     .spacer-3lines {
       height: 4.2em;
-    }
-
-    /* Ações superiores: botão Limpar e idioma lado a lado, inclusive em telas estreitas. */
-    .acoes-superior{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:10px}
-    .acoes-superior #btnLimpar{white-space:nowrap;flex:0 0 auto}
-    .idioma-control{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap}
-    .idioma-control label{font-weight:600;font-size:.92rem;color:var(--texto)}
-    .idioma-control select{min-height:44px;width:128px;min-width:120px;box-sizing:border-box;border:1.5px solid #CBD5E1;border-radius:10px;background-color:#FFFFFF;color:#264764;font:inherit;padding:8px 9px;color-scheme:light;cursor:pointer}
-    .idioma-control select:focus-visible{outline:2px solid #2563A8;outline-offset:2px}
-    @media(max-width:370px){
-      .acoes-superior{gap:7px}
-      .acoes-superior #btnLimpar{font-size:.85rem;padding:9px 11px}
-      .idioma-control{gap:5px}
-      .idioma-control label{font-size:.84rem}
-      .idioma-control select{width:120px;font-size:.86rem;padding:8px 6px}
-    }
-    /* Botão superior Limpar dados: aparência idêntica ao Ballard. */
-    .acoes-superior #btnLimpar{
-      border:1px solid #CBD5E1;
-      background:#F1F5F9;
-      border-radius:10px;
-      padding:10px 14px;
-      min-width:44px;
-      min-height:44px;
-      font-family:Arial,Helvetica,sans-serif;
-      font-size:1rem;
-      font-weight:700;
-      color:#1E293B;
-      cursor:pointer;
-      touch-action:manipulation;
-      -webkit-tap-highlight-color:transparent;
-    }
-    .acoes-superior #btnLimpar:hover{background:#F1F5F9}
-    .acoes-superior #btnLimpar:active{transform:translateY(1px)}
-    .acoes-superior #btnLimpar:focus-visible{outline:3px solid #2563a8;outline-offset:2px}
-    @media(max-width:380px){
-      .acoes-superior #btnLimpar{padding:10px 9px;font-size:.93rem}
     }
     .reference-content{overflow-wrap:anywhere}
     .reference-content a{overflow-wrap:anywhere;color:#1456a0}
@@ -503,28 +487,104 @@
     .versao-rodape .signature-block{margin:0;padding:0 54px;width:100%;text-align:center}
     .versao-rodape .btn-topo{position:absolute;right:0;top:50%;transform:translateY(-50%)}
     #secaoResumo{scroll-margin-top:18px}
+    #acoesFimResumo{display:flex;justify-content:flex-end;margin-top:12px}
     @media(max-width:380px){
       .restored-data-notice{padding:10px 11px;font-size:13px}
     }
-  </style>
+/* Layout definitivo do cabeçalho e do rodapé: uma única fonte de critérios. */
+header .hero-apgar p { margin-top:12px; text-align:center; }
+header .hero-apgar #appTitle { min-width:0; overflow-wrap:normal; }
+header .acoes-superior {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:10px;
+  width:100%;
+  margin:14px 0 0;
+}
+header .acoes-superior #btnLimpar,
+header .acoes-superior #btnSair {
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  border:1.5px solid #CBD5E1;
+  border-radius:10px;
+  background:#EEF3F8;
+  color:#264764;
+  padding:10px 12px;
+  font:700 1rem Arial,Helvetica,sans-serif;
+  text-align:center;
+  white-space:normal;
+  cursor:pointer;
+}
+header .acoes-superior #btnLimpar:hover,
+header .acoes-superior #btnSair:hover { background:#e1eaf4; }
+header .acoes-superior #btnLimpar:focus-visible,
+header .acoes-superior #btnSair:focus-visible { outline:3px solid #2563a8; outline-offset:2px; }
+@media(max-width:640px) {
+  .hero-apgar { padding:20px; }
+  .hero-apgar h1 { font-size:clamp(1.3rem,5.5vw,1.6rem); }
+}
+@media(max-width:370px) {
+  header .acoes-superior { gap:7px; }
+  header .acoes-superior #btnLimpar,
+  header .acoes-superior #btnSair { padding:9px 6px; font-size:.86rem; }
+}
+/* P6: faixa inferior com duas ações flexíveis e seta fixa no celular. */
+@media(max-width:640px) {
+  #acoesResumoEntrada {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px;
+    gap:7px;
+    align-items:stretch;
+  }
+  #acoesResumoEntrada button {
+    width:100%;
+    min-width:0;
+    padding-left:7px;
+    padding-right:7px;
+  }
+  #acoesResumoEntrada .btn-topo {
+    width:48px;
+    margin-left:0;
+    padding:0;
+  }
+}
+/* Distância antes das referências independente da proximidade das quatro barras. */
+#referencesDetails { margin-top:0; }
+/* Margem compensa 14px do gap de 20px da wrapper: 6px medidos entre barras. */
+#referencesDetails + #legalDetails,
+#legalDetails + #privacyPolicyLink,
+#privacyPolicyLink + #termsServiceLink { margin-top:-14px; }
+body { padding-bottom:0; }
+.versao-rodape { margin-bottom:42px; }
+.signature-block strong { font-size:clamp(12px,3.5vw,14px); }
+@media(min-width:345px) { .signature-block strong { white-space:nowrap; } }
+.spacer-3lines { height:0; }
+
+
+    /* Aviso temporizado de próxima avaliação, sem relógio na interface. */
+    .apgar-timing-overlay[hidden]{display:none}
+    .apgar-timing-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.58)}
+    .apgar-timing-dialog{width:min(420px,100%);padding:24px 20px;background:#fff;border:2px solid #2563a8;border-radius:16px;box-shadow:0 16px 42px rgba(0,0,0,.24);text-align:center}
+    .apgar-timing-dialog h2{margin:0 0 12px;font-size:1.2rem;line-height:1.3;color:#1a3a6b}
+    .apgar-timing-dialog p{margin:0 0 20px;font-size:1.04rem;line-height:1.5;color:#1e293b}
+    .apgar-timing-close{min-height:44px;min-width:110px;padding:10px 18px;border:0;border-radius:9px;background:#1a3a6b;color:#fff;font:700 1rem Arial,Helvetica,sans-serif;cursor:pointer}
+    .apgar-timing-close:focus-visible{outline:3px solid #2563a8;outline-offset:3px}
+
+</style>
 </head>
 <body>
   <div class="wrapper">
     <header>
       <div class="espaco-antes-titulo" aria-hidden="true"></div>
       <div class="hero-apgar">
-        <h1><span class="app-title-emoji" aria-hidden="true">👶</span><span id="appTitle">Cálculo do Apgar</span></h1>
-        <p id="appSubtitle">Preencha os sinais avaliados em cada minuto do exame.</p>
+        <h1><span class="app-title-emoji" aria-hidden="true">👶</span><span id="appTitle" data-i18n="page_title">Cálculo do Apgar</span></h1>
+        <p id="appSubtitle" data-i18n="subtitle">Preencha os sinais avaliados em cada minuto do exame.</p>
       </div>
       <div class="acoes acoes-superior">
-        <button type="button" class="btn btn-sec" id="btnLimpar">Limpar dados</button>
-        <div class="idioma-control">
-          <label for="languageSelect" id="languageLabel">Idioma</label>
-          <select id="languageSelect" aria-label="Selecionar idioma">
-            <option value="pt-BR">Português</option>
-            <option value="en-US">English</option>
-          </select>
-        </div>
+        <button type="button" class="btn btn-sec" id="btnLimpar" data-i18n="reset_top">Limpar dados</button>
+      <button type="button" class="btn btn-sec" id="btnSair" data-i18n="exit_button">Sair</button>
       </div>
       <div id="restoredDataNotice" class="restored-data-notice is-hidden" role="status" aria-live="polite">
         <span class="notice-heading"><svg id="restoredDataIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5M12 8h.01"/></svg><strong id="restoredDataTitle">Dados recuperados</strong></span>
@@ -534,13 +594,13 @@
     </header>
     <div id="apgarStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 <section class="secao">
-      <div class="secao-header" id="scoringHeader">Pontuação por tempo</div>
+      <div class="secao-header" id="scoringHeader" data-i18n="scoring">Pontuação por tempo</div>
       <div class="secao-body">
         <div id="followupNote" class="followup-note is-hidden" role="status"></div>
         <div id="tempos" class="grid-tempos"></div>
         <div class="acoes acoes-inferior" id="acoesResumoEntrada">
-          <button type="button" class="btn btn-primary" id="btnVerResumo">Ir ao resumo</button>
-          <button type="button" class="btn btn-sec" id="btnLimparInferior">Limpar</button>
+          <button type="button" class="btn btn-primary" id="btnVerResumo" data-i18n="view_summary">Ir ao resumo</button>
+          <button type="button" class="btn btn-sec" id="btnLimparInferior" data-i18n="reset">Limpar</button>
           <button type="button" class="btn btn-topo" id="btnTopoEntrada" aria-label="Voltar ao início" title="Voltar ao início">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
           </button>
@@ -549,34 +609,47 @@
     </section>
 
     <section class="secao" id="secaoResumo">
-      <div class="secao-header" id="summaryHeader">Resumo</div>
+      <div class="secao-header" id="summaryHeader" data-i18n="summary">Resumo</div>
       <div class="secao-body">
         <div id="resumo" class="resumo"></div>
-        <p class="nota" id="apgarClinicalNote">O Apgar descreve o estado do recém-nascido em cada momento. Isoladamente, não determina reanimação, diagnóstico de asfixia ou prognóstico individual. Registre as intervenções de reanimação realizadas.</p>
+        <p class="nota" id="apgarClinicalNote" data-i18n="clinical_note">O Apgar descreve o estado do recém-nascido em cada momento. Isoladamente, não determina reanimação, diagnóstico de asfixia ou prognóstico individual. Registre as intervenções de reanimação realizadas.</p>
+        <div id="acoesFimResumo"><button type="button" class="btn btn-topo" id="btnTopoResumo" aria-label="Voltar ao início" title="Voltar ao início"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
       </div>
     </section>
 
     <details class="legal-disclaimer legal-disclaimer-collapsible" id="referencesDetails">
-      <summary id="referencesSummary">Referências</summary>
+      <summary id="referencesSummary" data-i18n="reference">Referências</summary>
       <div class="legal-disclaimer-content reference-content">
         <ol class="reference-list">
           <li>AMERICAN ACADEMY OF PEDIATRICS; AMERICAN COLLEGE OF OBSTETRICIANS AND GYNECOLOGISTS. The Apgar Score. <em>Pediatrics</em>, v. 136, n. 4, p. 819-822, 2015. DOI: 10.1542/peds.2015-2651. <span class="reference-available">Disponível em:</span> <a href="https://publications.aap.org/pediatrics/article/136/4/819/73821/The-Apgar-Score" target="_blank" rel="noopener noreferrer">https://publications.aap.org/pediatrics/article/136/4/819/73821/The-Apgar-Score</a>. <span class="reference-access">Acesso em: 26 out. 2026.</span></li>
-          <li>ALMEIDA, Maria Fernanda Branco de; GUINSBURG, Ruth; COORDENADORES ESTADUAIS DO PRN-SBP; GRUPO EXECUTIVO DO PRN-SBP; DEPARTAMENTO DE NEONATOLOGIA DA SBP. <em>Reanimação do recém-nascido ≥34 semanas em sala de parto: Diretrizes 2026 da Sociedade Brasileira de Pediatria</em>. Rio de Janeiro: SBP, 2026. 58 f. DOI: <a href="https://doi.org/10.25060/PRN-SBP-2026-1" target="_blank" rel="noopener noreferrer">10.25060/PRN-SBP-2026-1</a>. <span class="reference-available">Disponível em:</span> <a href="https://www.sbp.com.br/wp-content/uploads/2026/06/PRN-SBP-Diretrizes-2026-Reanimacao-RN-igual-maior-34-semanas-12junho2026.pdf" target="_blank" rel="noopener noreferrer">https://www.sbp.com.br/wp-content/uploads/2026/06/PRN-SBP-Diretrizes-2026-Reanimacao-RN-igual-maior-34-semanas-12junho2026.pdf</a>. <span class="reference-access" data-access-pt="Acesso em: 29 out. 2026." data-access-en="Accessed on: October 29, 2026.">Acesso em: 29 out. 2026.</span></li>
-          <li>AMERICAN ACADEMY OF PEDIATRICS (AAP). Neonatal Resuscitation Program (NRP). <span data-ref-pt="Página oficial do programa de reanimação neonatal." data-ref-en="Official neonatal resuscitation program website.">Página oficial do programa de reanimação neonatal.</span> <span class="reference-available">Disponível em:</span> <a href="https://www.aap.org/en/learning/neonatal-resuscitation-program/" target="_blank" rel="noopener noreferrer">https://www.aap.org/en/learning/neonatal-resuscitation-program/</a>. <span class="reference-access">Acesso em: 26 out. 2026.</span></li>
+          <li>ALMEIDA, Maria Fernanda Branco de; GUINSBURG, Ruth; COORDENADORES ESTADUAIS DO PRN-SBP; GRUPO EXECUTIVO DO PRN-SBP; DEPARTAMENTO DE NEONATOLOGIA DA SBP. <em>Reanimação do recém-nascido ≥34 semanas em sala de parto: Diretrizes 2026 da Sociedade Brasileira de Pediatria</em>. Rio de Janeiro: SBP, 2026. 58 f. DOI: <a href="https://doi.org/10.25060/PRN-SBP-2026-1" target="_blank" rel="noopener noreferrer">10.25060/PRN-SBP-2026-1</a>. <span class="reference-available">Disponível em:</span> <a href="https://www.sbp.com.br/wp-content/uploads/2026/06/PRN-SBP-Diretrizes-2026-Reanimacao-RN-igual-maior-34-semanas-12junho2026.pdf" target="_blank" rel="noopener noreferrer">https://www.sbp.com.br/wp-content/uploads/2026/06/PRN-SBP-Diretrizes-2026-Reanimacao-RN-igual-maior-34-semanas-12junho2026.pdf</a>. <span class="reference-access">Acesso em: 29 out. 2026.</span></li>
+          <li>AMERICAN ACADEMY OF PEDIATRICS (AAP). Neonatal Resuscitation Program (NRP). <span>Página oficial do programa de reanimação neonatal.</span> <span class="reference-available">Disponível em:</span> <a href="https://www.aap.org/en/learning/neonatal-resuscitation-program/" target="_blank" rel="noopener noreferrer">https://www.aap.org/en/learning/neonatal-resuscitation-program/</a>. <span class="reference-access">Acesso em: 26 out. 2026.</span></li>
           <li>APGAR, Virginia. A proposal for a new method of evaluation of the newborn infant. <em>Current Researches in Anesthesia &amp; Analgesia</em>, v. 32, n. 4, p. 260-267, 1953. PMID: 13083014. <span class="reference-available">Disponível em:</span> <a href="https://pubmed.ncbi.nlm.nih.gov/13083014/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/13083014/</a>. <span class="reference-access">Acesso em: 26 out. 2026.</span></li>
         </ol>
       </div>
     </details>
 
     <details class="legal-disclaimer legal-disclaimer-collapsible" id="legalDetails">
-      <summary id="legalSummary">Aviso Legal e Isenção de Responsabilidade</summary>
-      <div class="legal-disclaimer-content" id="legalContent">
+      <summary id="legalSummary" data-i18n="legal_title">Aviso Legal e Isenção de Responsabilidade</summary>
+      <div class="legal-disclaimer-content" id="legalContent" data-i18n="legal">
         Este software e todas as informações nele contidas são fornecidos exclusivamente com propósitos educacionais e de auxílio à referência médica. ESTE SISTEMA NÃO SUBSTITUI O JULGAMENTO CLÍNICO INDIVIDUAL, A ANAMNESE E O EXAME FÍSICO. As informações aqui apresentadas não devem ser utilizadas isoladamente para o diagnóstico, conduta ou tratamento de pacientes. A responsabilidade final por qualquer decisão clínica, prescrição ou intervenção é exclusiva do profissional de saúde assistente, devidamente habilitado. Os desenvolvedores não garantem a precisão absoluta de todos os dados e isentam-se de responsabilidade por quaisquer danos diretos, indiretos, materiais ou morais que resultem do uso inadequado, interpretação equivocada ou confiança exclusiva nas informações deste sistema. Pacientes e indivíduos leigos que utilizarem este software devem sempre buscar a orientação de um médico qualificado antes de tomar qualquer decisão sobre sua saúde.
       </div>
     </details>
 
+    <a class="legal-disclaimer privacy-policy-link" id="privacyPolicyLink"
+       href="https://adaocouto.github.io/pp/" rel="noopener noreferrer">
+      <span id="privacyPolicyText" data-i18n="privacy_title">Política de Privacidade</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"/>
+      </svg>
+    </a>
+<a class="legal-disclaimer terms-service-link privacy-policy-link" id="termsServiceLink" href="https://adaocouto.github.io/ts/" rel="noopener noreferrer">
+  <span id="termsServiceText" data-i18n="terms_title" >Termos de Serviço</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"/></svg>
+</a>
+
     <div class="versao-rodape">
-      <div class="signature-block"><strong id="developerName">Desenvolvido por Adão L. L. Couto</strong><br><span class="version-name">1.014.11.01</span></div>
+      <div class="signature-block"><strong id="developerName" data-i18n="developer">Desenvolvido por Adão L. L. Couto</strong><br><span class="version-name">1.15.11.08</span></div>
       <button type="button" class="btn btn-topo" id="btnTopoRodape" aria-label="Voltar ao início" title="Voltar ao início">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
       </button>
@@ -584,6 +657,14 @@
 
   </div>
 
+  <div class="apgar-timing-overlay" id="apgarTimingOverlay" hidden>
+    <div class="apgar-timing-dialog" role="alertdialog" aria-modal="true" aria-labelledby="apgarTimingTitle" aria-describedby="apgarTimingMessage">
+      <h2 id="apgarTimingTitle">Hora da próxima avaliação</h2>
+      <p id="apgarTimingMessage"></p>
+      <button type="button" class="apgar-timing-close" id="apgarTimingClose">Fechar</button>
+    </div>
+  </div>
+  <script id="android-i18n-catalog" type="application/json">{"pt-BR":{"page_title":"Cálculo do Apgar","subtitle":"Preencha os sinais avaliados em cada minuto do exame.","reset":"Limpar","reset_top":"Limpar dados","back_to_top":"Voltar ao início","restored_title":"Dados recuperados","restored_instruction":"Dados da sessão anterior recuperados. Confira as informações antes de continuar.","preexisting_title":"Dados preexistentes","preexisting_instruction":"Existem dados preenchidos. Confira os valores antes de calcular.","review_title":"Dados que exigem revisão","review_instruction":"Alguns dados recuperados precisam de revisão. Verifique os campos destacados.","previous_title":"Resultados anteriores","previous_instruction":"Dados e resultados anteriores foram recuperados.","previous_instruction_second":"Confirme as informações antes de utilizar os resultados.","view_summary":"Ir ao resumo","followup":"Apgar inferior a 7 no 5º minuto: registre também a pontuação a cada 5 minutos, até o 20º minuto.","scoring":"Pontuação por tempo","summary":"Resumo","select":"Selecione","severe":"Pontuação baixa (0 a 3).","moderate":"Pontuação intermediária (4 a 6).","good":"Pontuação de 7 a 10.","clinical_note":"O Apgar descreve o estado do recém-nascido em cada momento. Isoladamente, não determina reanimação, diagnóstico de asfixia ou prognóstico individual. Registre as intervenções de reanimação realizadas.","reference":"Referências","available":"Disponível em:","legal_title":"Aviso Legal e Isenção de Responsabilidade","privacy_title":"Política de Privacidade","developer":"Desenvolvido por Adão L. L. Couto","legal":"Este software e todas as informações nele contidas são fornecidos exclusivamente com propósitos educacionais e de auxílio à referência médica. ESTE SISTEMA NÃO SUBSTITUI O JULGAMENTO CLÍNICO INDIVIDUAL, A ANAMNESE E O EXAME FÍSICO. As informações aqui apresentadas não devem ser utilizadas isoladamente para o diagnóstico, conduta ou tratamento de pacientes. A responsabilidade final por qualquer decisão clínica, prescrição ou intervenção é exclusiva do profissional de saúde assistente, devidamente habilitado. Os desenvolvedores não garantem a precisão absoluta de todos os dados e isentam-se de responsabilidade por quaisquer danos diretos, indiretos, materiais ou morais que resultem do uso inadequado, interpretação equivocada ou confiança exclusiva nas informações deste sistema. Pacientes e indivíduos leigos que utilizarem este software devem sempre buscar a orientação de um médico qualificado antes de tomar qualquer decisão sobre sua saúde.","time_1min":"1º minuto","time_5min":"5º minuto","time_10min":"10º minuto","time_15min":"15º minuto","time_20min":"20º minuto","criterion_fc":"Frequência cardíaca","option_fc_0":"Ausente","option_fc_1":"Abaixo de 100 bpm","option_fc_2":"100 bpm ou mais","criterion_resp":"Esforço respiratório","option_resp_0":"Ausente","option_resp_1":"Respiração irregular","option_resp_2":"Respiração regular / choro forte","criterion_tonus":"Tônus muscular","option_tonus_0":"Flácido","option_tonus_1":"Alguma flexão de extremidades","option_tonus_2":"Boa flexão / movimentos ativos","criterion_reflexo":"Irritabilidade reflexa","option_reflexo_0":"Sem resposta","option_reflexo_1":"Careta","option_reflexo_2":"Choro ou movimento de retirada","criterion_cor":"Cor","option_cor_0":"Cianose ou palidez","option_cor_1":"Acrocianose","option_cor_2":"Rosado","app_name":"Cálculo do Apgar","exit_button":"Sair","terms_title":"Termos de Serviço","reference_access_26":"Acesso em: 26 out. 2026.","reference_access_29":"Acesso em: 29 out. 2026.","progress_template":"%1$s de %2$s critérios preenchidos","partial_result_template":"Soma parcial: %1$s/10. %2$s. Ainda não é o escore Apgar definitivo.","interpretation_template":"%1$s Escore total: %2$s/10.","partial_badge":"%1$s (parcial)","browser_exit":"O navegador não permite fechar esta aba automaticamente. Feche-a pelos controles do navegador.","native_renderer_error":"Não foi possível recuperar a visualização do aplicativo.","native_no_browser":"Nenhum navegador disponível para abrir o link.","default_text":"Sem classificação ainda.","announcement_template":"%1$s: %2$s"}}</script>
   <script>
     (() => {
       'use strict';
@@ -645,127 +726,75 @@
         }
       ];
 
-      // Both languages share the same scoring thresholds and stored input schema.
-      const LANGUAGE_STORAGE_KEY = 'apgar.language.v1';
-      const EN_TIME_TITLES = Object.freeze({
-        '1min': '1st minute', '5min': '5th minute', '10min': '10th minute',
-        '15min': '15th minute', '20min': '20th minute'
-      });
-      const EN_CRITERIA = Object.freeze({
-        fc: { label: 'Heart rate', options: ['Absent', 'Below 100 bpm', '100 bpm or more'] },
-        resp: { label: 'Respiratory effort', options: ['Absent', 'Irregular breathing', 'Regular breathing / strong cry'] },
-        tonus: { label: 'Muscle tone', options: ['Flaccid', 'Some flexion of extremities', 'Good flexion / active movement'] },
-        reflexo: { label: 'Reflex irritability', options: ['No response', 'Grimace', 'Cry or withdrawal movement'] },
-        cor: { label: 'Color', options: ['Cyanotic or pale', 'Acrocyanosis', 'Pink'] }
-      });
-      const TEXTS = Object.freeze({
-        'pt-BR': {
-          pageTitle: 'Cálculo do Apgar', subtitle: 'Preencha os sinais avaliados em cada minuto do exame.',
-          reset: 'Limpar', resetTop: 'Limpar dados', language: 'Idioma', selectLanguage: 'Selecionar idioma', backToTop: 'Voltar ao início',
-          restoredTitle: 'Dados recuperados', restoredInstruction: 'Dados da sessão anterior recuperados. Confira as informações antes de continuar.',
-           preexistingTitle:'Dados preexistentes',preexistingInstruction:'Existem dados preenchidos. Confira os valores antes de calcular.',reviewTitle:'Dados que exigem revisão',reviewInstruction:'Alguns dados recuperados precisam de revisão. Verifique os campos destacados.',previousTitle:'Resultados anteriores',previousInstruction:'Dados e resultados anteriores foram recuperados.',previousInstructionSecond:'Confirme as informações antes de utilizar os resultados.',viewSummary:'Ir ao resumo',followup:'Apgar inferior a 7 no 5º minuto: registre também a pontuação a cada 5 minutos, até o 20º minuto.',progress:'critérios preenchidos',
-          scoring: 'Pontuação por tempo', summary: 'Resumo', select: 'Selecione',
-          default: 'Sem classificação ainda.', totalScore: 'Escore total',
-          severe: 'Pontuação baixa (0 a 3).', moderate: 'Pontuação intermediária (4 a 6).',
-          good: 'Pontuação de 7 a 10.',
-          clinicalNote: 'O Apgar descreve o estado do recém-nascido em cada momento. Isoladamente, não determina reanimação, diagnóstico de asfixia ou prognóstico individual. Registre as intervenções de reanimação realizadas.',
-          reference: 'Referências', available: 'Disponível em:', accessed: 'Acesso em: 26 out. 2026.',
-          legalTitle: 'Aviso Legal e Isenção de Responsabilidade',
-          developer: 'Desenvolvido por Adão L. L. Couto',
-          legal: 'Este software e todas as informações nele contidas são fornecidos exclusivamente com propósitos educacionais e de auxílio à referência médica. ESTE SISTEMA NÃO SUBSTITUI O JULGAMENTO CLÍNICO INDIVIDUAL, A ANAMNESE E O EXAME FÍSICO. As informações aqui apresentadas não devem ser utilizadas isoladamente para o diagnóstico, conduta ou tratamento de pacientes. A responsabilidade final por qualquer decisão clínica, prescrição ou intervenção é exclusiva do profissional de saúde assistente, devidamente habilitado. Os desenvolvedores não garantem a precisão absoluta de todos os dados e isentam-se de responsabilidade por quaisquer danos diretos, indiretos, materiais ou morais que resultem do uso inadequado, interpretação equivocada ou confiança exclusiva nas informações deste sistema. Pacientes e indivíduos leigos que utilizarem este software devem sempre buscar a orientação de um médico qualificado antes de tomar qualquer decisão sobre sua saúde.'
-        },
-        'en-US': {
-          pageTitle: 'Apgar Score Calculator', subtitle: 'Select the assessed signs at each minute of the examination.',
-          reset: 'Clear', resetTop: 'Clear data', language: 'Language', selectLanguage: 'Select language', backToTop: 'Back to top',
-          restoredTitle: 'Recovered data', restoredInstruction: 'Data from the previous session were recovered. Check the information before continuing.',
-           preexistingTitle:'Existing data',preexistingInstruction:'Some fields already contain data. Check the values before calculating.',reviewTitle:'Data requiring review',reviewInstruction:'Some recovered data require review. Check the highlighted fields.',previousTitle:'Previous results',previousInstruction:'Previous data and results were recovered.',previousInstructionSecond:'Confirm the information before using the results.',viewSummary:'Go to summary',followup:'Apgar score below 7 at 5 minutes: record the score every 5 minutes through 20 minutes.',progress:'criteria completed',
-          scoring: 'Scores by time point', summary: 'Summary', select: 'Select',
-          default: 'Not classified yet.', totalScore: 'Total score',
-          severe: 'Low score (0–3).', moderate: 'Intermediate score (4–6).',
-          good: 'Score of 7–10.',
-          clinicalNote: 'The Apgar score describes the newborn’s condition at each time point. Alone, it does not determine resuscitation, diagnose asphyxia, or predict an individual outcome. Document any resuscitation interventions performed.',
-          reference: 'References', available: 'Available at:', accessed: 'Accessed on: October 26, 2026.',
-          legalTitle: 'Legal Notice and Disclaimer',
-          developer: 'Developed by Adão L. L. Couto',
-          legal: 'This software and all information it contains are provided exclusively for educational purposes and as a medical reference aid. THIS SYSTEM DOES NOT REPLACE INDIVIDUAL CLINICAL JUDGMENT, MEDICAL HISTORY TAKING, OR PHYSICAL EXAMINATION. The information provided here must not be used in isolation for the diagnosis, management, or treatment of patients. Final responsibility for any clinical decision, prescription, or intervention rests solely with the appropriately licensed healthcare professional caring for the patient. The developers do not guarantee the absolute accuracy of all data and disclaim liability for any direct or indirect damage, material loss, or non-material harm resulting from misuse, misinterpretation, or exclusive reliance on information provided by this system. Patients and non-professional users of this software should always seek guidance from a qualified physician before making any decisions about their health.'
+      // Catálogo pt-BR standalone; strings Android têm precedência quando entregues pelo host.
+      const FALLBACK_TEXTS = JSON.parse(document.getElementById('android-i18n-catalog').textContent)['pt-BR'];
+      let resolvedTexts = Object.assign({}, FALLBACK_TEXTS);
+      let resolvedLocale = 'pt-BR';
+      function t(key, ...args) {
+        const template = Object.prototype.hasOwnProperty.call(resolvedTexts, key) ? resolvedTexts[key] : (FALLBACK_TEXTS[key] || key);
+        return template.replace(/%([1-9]\d*)\$s/g, (_match, index) => args[Number(index) - 1] === undefined ? _match : String(args[Number(index) - 1]));
+      }
+      function escapeHtmlText(text) {
+        return String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      }
+      function timeTitle(time) { return t('time_' + time.id); }
+      function criterionLabel(criterion) { return t('criterion_' + criterion.key); }
+      function optionLabel(criterion, option) { return t('option_' + criterion.key + '_' + option.value); }
+      // Apenas chaves conhecidas e valores string; código não é executado a partir de traduções.
+      window.ApgarApplyAndroidStrings = function (data, localeTag) {
+        if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
+        const nextTexts = Object.assign({}, FALLBACK_TEXTS);
+        for (const [key, value] of Object.entries(data)) {
+          if (Object.prototype.hasOwnProperty.call(FALLBACK_TEXTS, key) && typeof value === 'string') nextTexts[key] = value;
         }
-      });
-      let currentLanguage = 'pt-BR';
-      function t(key) { return TEXTS[currentLanguage][key]; }
-      function timeTitle(time) {
-        return currentLanguage === 'en-US' ? EN_TIME_TITLES[time.id] : time.title;
-      }
-      function criterionLabel(criterion) {
-        return currentLanguage === 'en-US' ? EN_CRITERIA[criterion.key].label : criterion.label;
-      }
-      function optionLabel(criterion, option) {
-        return currentLanguage === 'en-US' ? EN_CRITERIA[criterion.key].options[option.value] : option.label;
-      }
-      function updateStaticLanguage() {
-        document.documentElement.lang = currentLanguage;
-        document.title = t('pageTitle');
-        document.getElementById('appTitle').textContent = t('pageTitle');
+        const previousSelection = new Map();
+        document.querySelectorAll('select[data-tempo]').forEach(el => previousSelection.set(el.id, el.value));
+        const focusId = document.activeElement && document.activeElement.id;
+        const oldScroll = window.scrollY;
+        resolvedTexts = nextTexts;
+        resolvedLocale = (typeof localeTag === 'string' && /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(localeTag)) ? localeTag : 'pt-BR';
+        updateStaticText();
+        buildInterface();
+        document.querySelectorAll('select[data-tempo]').forEach(el => {
+          if (previousSelection.has(el.id)) el.value = previousSelection.get(el.id);
+        });
+        calculateAllTimes();
+        renderRecoveryNotice();
+        const oldFocus = focusId && document.getElementById(focusId);
+        if (oldFocus && previousSelection.has(focusId)) oldFocus.focus({preventScroll:true});
+        window.scrollTo({top:oldScroll, behavior:'instant'});
+        return true;
+      };
+      window.ApgarUIGetText = t;
+      function updateStaticText() {
+        document.documentElement.lang = resolvedLocale;
+        document.title = t('page_title');
+        document.getElementById('appTitle').textContent = t('page_title');
         document.getElementById('appSubtitle').textContent = t('subtitle');
-        document.getElementById('btnLimpar').textContent = t('resetTop');
+        document.getElementById('btnLimpar').textContent = t('reset_top');
+        document.getElementById('btnSair').textContent = t('exit_button');
         document.getElementById('btnLimparInferior').textContent = t('reset');
-                 renderRecoveryNotice();
-         document.getElementById('btnVerResumo').textContent = t('viewSummary');
-         document.getElementById('followupNote').textContent = t('followup');
-        document.getElementById('languageLabel').textContent = t('language');
-        document.getElementById('languageSelect').setAttribute('aria-label', t('selectLanguage'));
-        document.getElementById('languageSelect').value = currentLanguage;
+        renderRecoveryNotice();
+        document.getElementById('btnVerResumo').textContent = t('view_summary');
+        document.getElementById('followupNote').textContent = t('followup');
         document.getElementById('scoringHeader').textContent = t('scoring');
         document.getElementById('summaryHeader').textContent = t('summary');
-        document.getElementById('apgarClinicalNote').textContent = t('clinicalNote');
-        [document.getElementById('btnTopoEntrada'), document.getElementById('btnTopoRodape')].forEach((button) => {
-          button.setAttribute('aria-label', t('backToTop'));
-          button.title = t('backToTop');
+        document.getElementById('apgarClinicalNote').textContent = t('clinical_note');
+        [document.getElementById('btnTopoEntrada'), document.getElementById('btnTopoResumo'), document.getElementById('btnTopoRodape')].forEach((button) => {
+          button.setAttribute('aria-label', t('back_to_top'));
+          button.title = t('back_to_top');
         });
         document.getElementById('referencesSummary').textContent = t('reference');
         document.querySelectorAll('.reference-available').forEach(node => { node.textContent = t('available'); });
-        document.querySelectorAll('.reference-access').forEach(node => {
-          node.textContent = currentLanguage === 'en-US'
-            ? (node.dataset.accessEn || t('accessed'))
-            : (node.dataset.accessPt || TEXTS['pt-BR'].accessed);
-        });
-        document.querySelectorAll('[data-ref-pt][data-ref-en]').forEach(node => {
-          node.textContent = currentLanguage === 'en-US' ? node.dataset.refEn : node.dataset.refPt;
-        });
-        document.getElementById('legalSummary').textContent = t('legalTitle');
+        document.querySelectorAll('.reference-access').forEach((node, index) => { node.textContent = t(index === 1 ? 'reference_access_29' : 'reference_access_26'); });
+        document.getElementById('legalSummary').textContent = t('legal_title');
+        document.getElementById('privacyPolicyText').textContent = t('privacy_title');
         document.getElementById('legalContent').textContent = t('legal');
         document.getElementById('developerName').textContent = t('developer');
-      }
-      function readLanguagePreference() {
-        try {
-          return window.localStorage.getItem(LANGUAGE_STORAGE_KEY) === 'en-US' ? 'en-US' : 'pt-BR';
-        } catch (_storageError) { return 'pt-BR'; }
-      }
-      function handleLanguageChange(event) {
-        const next = event.target.value;
-        if (next !== 'pt-BR' && next !== 'en-US') return;
-        if (next === currentLanguage) return;
-        const existingValues = {};
-        document.querySelectorAll('select[data-tempo]').forEach(element => {
-          existingValues[element.id] = element.value;
-        });
-        highlightTimers.forEach(timer => clearTimeout(timer));
-        highlightTimers.clear();
-        currentLanguage = next;
-        updateStaticLanguage();
-        buildInterface();
-        document.querySelectorAll('select[data-tempo]').forEach(element => {
-          if (Object.prototype.hasOwnProperty.call(existingValues, element.id)) {
-            element.value = existingValues[element.id];
-          }
-        });
-        outputTotals.clear();
-        DOM.status.textContent = '';
-        calculateAllTimes();
-        try { window.localStorage.setItem(LANGUAGE_STORAGE_KEY, next); }
-        catch (_storageError) { /* Language switching works without storage. */ }
+        document.getElementById('termsServiceText').textContent = t('terms_title');
       }
 
-      const DEFAULT_TEXT = 'Sem classificação ainda.';
+      const DEFAULT_TEXT = t('default_text');
       const EMPTY_VALUE_TEXT = '—';
       const BASE_VISIBLE_TIMES = new Set(['1min', '5min']);
       const FOLLOWUP_TIMES = ['10min', '15min', '20min'];
@@ -789,29 +818,46 @@
       function preferredScrollBehavior() {
         return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
       }
+      let navigationScrollFrame = null;
+      function scrollNavigationTo(targetY) {
+        if (navigationScrollFrame !== null) cancelAnimationFrame(navigationScrollFrame);
+        navigationScrollFrame = null;
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const destination = Math.max(0, Math.min(maxY, targetY));
+        const startY = window.scrollY;
+        const delta = destination - startY;
+        if (Math.abs(delta) <= 3) return;
+        if (preferredScrollBehavior() === 'auto') {
+          window.scrollTo(0, destination);
+          return;
+        }
+        const duration = 850;
+        let startTime = null;
+        const advance = (time) => {
+          if (startTime === null) startTime = time;
+          const progress = Math.min(1, (time - startTime) / duration);
+          const eased = (1 - Math.cos(Math.PI * progress)) / 2;
+          window.scrollTo(0, startY + delta * eased);
+          navigationScrollFrame = progress < 1 ? requestAnimationFrame(advance) : null;
+        };
+        navigationScrollFrame = requestAnimationFrame(advance);
+      }
       function positionFocusedControl(control) {
-        // Place the active selector just below the first quarter of the visible viewport.
-        // Use the visual viewport so the on-screen keyboard is accounted for.
+        // Centralizar o campo na área visível, inclusive com teclado virtual aberto.
         const reposition = () => {
           if (document.activeElement !== control) return;
           const rect = control.getBoundingClientRect();
           const viewport = window.visualViewport;
           const height = viewport ? viewport.height : window.innerHeight;
           const offset = viewport ? viewport.offsetTop : 0;
-          const targetTop = offset + height * 0.27;
-          const delta = rect.top - targetTop;
-          if (Math.abs(delta) > 3) {
-            window.scrollBy({ top: delta, behavior: preferredScrollBehavior() });
-          }
+          const visibleCenter = offset + height * 0.75;
+          scrollNavigationTo(window.scrollY + rect.top + rect.height / 2 - visibleCenter);
         };
         requestAnimationFrame(reposition);
-        // Keyboard resizing can occur after the focus animation starts.
-        if (window.visualViewport) requestAnimationFrame(() => requestAnimationFrame(reposition));
       }
       function scrollToSummary() {
-        document.getElementById('secaoResumo').scrollIntoView({
-          behavior: preferredScrollBehavior(), block: 'start', inline: 'nearest'
-        });
+        const result = document.getElementById('secaoResumo');
+        scrollNavigationTo(window.scrollY + result.getBoundingClientRect().top - 18);
       }
       function scrollToTop() {
         window.scrollTo({top: 0, behavior: preferredScrollBehavior()});
@@ -820,6 +866,7 @@
         if (event.target.matches('select[data-tempo]')) {
           focusEntryValues.set(event.target, event.target.value);
           justCompleted.delete(event.target);
+          positionFocusedControl(event.target);
         }
       }
 
@@ -840,6 +887,15 @@
         }
 
         return rawValues.reduce((sum, rawValue) => sum + parseScoreValue(rawValue), 0);
+      }
+
+      // Partial sums are only display aids, never completed clinical scores.
+      function calculatePartialTotal(rawValues) {
+        return rawValues.reduce((sum, rawValue) => sum + (parseScoreValue(rawValue) ?? 0), 0);
+      }
+
+      function countCompletedCriteria(rawValues) {
+        return rawValues.filter(rawValue => parseScoreValue(rawValue) !== null).length;
       }
 
       function classifyApgarTotal(total) {
@@ -882,36 +938,40 @@
 
       function formatInterpretationText(classification, total) {
         if (classification == null || total == null) {
-          return t('default');
+          return t('default_text');
         }
 
-        return `${classification.text} ${t('totalScore')}: ${total}/10.`;
+        return t('interpretation_template', classification.text, total);
       }
 
       function formatSummaryText(classification) {
-        return classification == null ? t('default') : classification.text;
+        return classification == null ? t('default_text') : classification.text;
       }
 
       function formatProgressText(rawValues) {
-        const filled = rawValues.filter((rawValue) => rawValue !== '').length;
-        return currentLanguage === 'en-US'
-          ? `${filled} of ${CRITERIA.length} criteria completed`
-          : `${filled} de ${CRITERIA.length} critérios preenchidos`;
+        const filled = countCompletedCriteria(rawValues);
+        return t('progress_template', filled, CRITERIA.length);
+      }
+
+      function formatPartialResultText(rawValues) {
+        const partialTotal = calculatePartialTotal(rawValues);
+        const progress = formatProgressText(rawValues);
+        return t('partial_result_template', partialTotal, progress);
       }
 
       // ui renderers
       function createOptionMarkup(option, criterion) {
-        return `<option value="${option.value}">${option.value} — ${optionLabel(criterion, option)}</option>`;
+        return `<option value="${option.value}">${option.value} — ${escapeHtmlText(optionLabel(criterion, option))}</option>`;
       }
 
       function createCriterionMarkup(timeId, criterion) {
-        const optionsMarkup = [`<option value="">${t('select')}</option>`]
+        const optionsMarkup = [`<option value="">${escapeHtmlText(t('select'))}</option>`]
           .concat(criterion.options.map(option => createOptionMarkup(option, criterion)))
           .join('');
 
         return `
           <div class="campo">
-            <label for="${timeId}_${criterion.key}">${criterionLabel(criterion)}</label>
+            <label for="${timeId}_${criterion.key}">${escapeHtmlText(criterionLabel(criterion))}</label>
             <select id="${timeId}_${criterion.key}" data-tempo="${timeId}" data-criterio="${criterion.key}">
               ${optionsMarkup}
             </select>
@@ -925,11 +985,11 @@
         return `
           <article class="tempo-card ${FOLLOWUP_TIMES.includes(time.id) ? 'followup-time' : ''}" id="card_${time.id}" data-tempo="${time.id}" role="group" aria-labelledby="titulo_${time.id}">
             <div class="tempo-header">
-              <div class="tempo-titulo" id="titulo_${time.id}">${timeTitle(time)}</div>
+              <div class="tempo-titulo" id="titulo_${time.id}">${escapeHtmlText(timeTitle(time))}</div>
               <div class="badge" id="badge_${time.id}">${EMPTY_VALUE_TEXT}</div>
             </div>
             ${criteriaMarkup}
-                         <div id="interpretacao_${time.id}" class="interpretacao">${formatProgressText([])}</div>
+                         <div id="interpretacao_${time.id}" class="interpretacao">${escapeHtmlText(formatProgressText([]))}</div>
           </article>
         `;
       }
@@ -937,9 +997,9 @@
       function createSummaryCardMarkup(time) {
         return `
           <div class="resumo-item" id="resumo_${time.id}" data-tempo="${time.id}">
-            <div class="tempo">${timeTitle(time)}</div>
+            <div class="tempo">${escapeHtmlText(timeTitle(time))}</div>
             <div class="valor">${EMPTY_VALUE_TEXT}</div>
-            <div class="texto">${t('default')}</div>
+            <div class="texto">${escapeHtmlText(t('default_text'))}</div>
           </div>
         `;
       }
@@ -996,16 +1056,30 @@
         const badgeElement = getBadgeElement(timeId);
         const interpretationElement = getInterpretationElement(timeId);
         const summaryElement = getSummaryCardElement(timeId);
+        const rawValues = getRawValuesForTime(timeId);
+        const filled = countCompletedCriteria(rawValues);
 
         clearTimeHighlight(timeId);
-        badgeElement.textContent = EMPTY_VALUE_TEXT;
-        badgeElement.className = 'badge';
-
-                 interpretationElement.textContent = formatProgressText(getRawValuesForTime(timeId));
-        interpretationElement.className = 'interpretacao';
-
-        summaryElement.querySelector('.valor').textContent = EMPTY_VALUE_TEXT;
-        summaryElement.querySelector('.texto').textContent = t('default');
+        if (filled > 0) {
+          const partialTotal = calculatePartialTotal(rawValues);
+          const partialText = formatPartialResultText(rawValues);
+          badgeElement.textContent = String(partialTotal);
+          badgeElement.className = 'badge parcial';
+          badgeElement.setAttribute('aria-label', partialText);
+          interpretationElement.textContent = partialText;
+          interpretationElement.className = 'interpretacao';
+          summaryElement.querySelector('.valor').textContent = t('partial_badge', partialTotal);
+          summaryElement.querySelector('.texto').textContent = partialText;
+        } else {
+          badgeElement.textContent = EMPTY_VALUE_TEXT;
+          badgeElement.className = 'badge';
+          badgeElement.removeAttribute('aria-label');
+          interpretationElement.textContent = formatProgressText(rawValues);
+          interpretationElement.className = 'interpretacao';
+          summaryElement.querySelector('.valor').textContent = EMPTY_VALUE_TEXT;
+          summaryElement.querySelector('.texto').textContent = t('default_text');
+        }
+        // Only the total of all five criteria is eligible for classification or follow-up.
         outputTotals.set(timeId, null);
       }
 
@@ -1017,9 +1091,10 @@
          const previousTotal = outputTotals.get(timeId);
         const previousCompletedTotal = lastCompletedTotals.get(timeId);
 
-                 { // Always synchronize rendered result, including after language changes and restoration.
+                 { // Synchronize rendered result, including after recovery.
           badgeElement.textContent = formatBadgeValue(total);
           badgeElement.className = `badge ${classification.badgeClass}`;
+          badgeElement.setAttribute('aria-label', formatInterpretationText(classification, total));
 
           interpretationElement.textContent = formatInterpretationText(classification, total);
           interpretationElement.className = `interpretacao ${classification.cssClass}`;
@@ -1109,7 +1184,7 @@
             const total = outputTotals.get(time.id);
             const previousTotal = previousTotals.get(time.id);
             if (total !== previousTotal && (total != null || previousTotal != null)) {
-              announcements.push(`${timeTitle(time)}: ${getInterpretationElement(time.id).textContent}`);
+              announcements.push(t('announcement_template', timeTitle(time), getInterpretationElement(time.id).textContent));
             }
           } else {
             resetTimeOutput(time.id);
@@ -1119,6 +1194,124 @@
         if (announcements.length > 0) {
           DOM.status.textContent = announcements.join(' ');
         }
+      }
+
+
+      // Uma contagem por cartão de minuto: apenas a troca de minuto reinicia o prazo.
+      const APGAR_ALERT_INTERVALS = Object.freeze({'1min': 4 * 60 * 1000, '5min': 5 * 60 * 1000, '10min': 5 * 60 * 1000, '15min': 5 * 60 * 1000});
+      const APGAR_NEXT_TIMES = Object.freeze({'1min': '5min', '5min': '10min', '10min': '15min', '15min': '20min'});
+      let activeApgarTime = null;
+      let activeApgarDeadline = null;
+      let activeApgarTimeout = null;
+      let apgarAlarmFired = false;
+      let apgarAudioContext = null;
+
+      function prepareApgarAudio() {
+        if (apgarAudioContext) {
+          if (apgarAudioContext.state === 'suspended') apgarAudioContext.resume().catch(() => {});
+          return;
+        }
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        try {
+          apgarAudioContext = new AudioCtor();
+          if (apgarAudioContext.state === 'suspended') apgarAudioContext.resume().catch(() => {});
+        } catch (_error) { /* Sem saída de áudio: o aviso visual permanece disponível. */ }
+      }
+
+      function playApgarAudio() {
+        if (!apgarAudioContext) return;
+        try {
+          if (apgarAudioContext.state === 'suspended') apgarAudioContext.resume().catch(() => {});
+          const now = apgarAudioContext.currentTime;
+          [0, 0.34].forEach((delay, index) => {
+            const oscillator = apgarAudioContext.createOscillator();
+            const gain = apgarAudioContext.createGain();
+            oscillator.type = 'sine';
+            oscillator.frequency.value = index ? 1040 : 880;
+            gain.gain.setValueAtTime(0.0001, now + delay);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + delay + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + 0.22);
+            oscillator.connect(gain);
+            gain.connect(apgarAudioContext.destination);
+            oscillator.start(now + delay);
+            oscillator.stop(now + delay + 0.23);
+          });
+        } catch (_error) { /* Falha de som não impede o aviso visual. */ }
+      }
+
+      function dismissApgarTimingAlert() {
+        const overlay = document.getElementById('apgarTimingOverlay');
+        overlay.hidden = true;
+      }
+
+      function showApgarTimingAlert(nextTimeId) {
+        const nextTime = TIMES.find(item => item.id === nextTimeId);
+        if (!nextTime) return;
+        document.getElementById('apgarTimingMessage').textContent = 'Realize a avaliação do ' + timeTitle(nextTime) + '.';
+        document.getElementById('apgarTimingOverlay').hidden = false;
+        document.getElementById('apgarTimingClose').focus({preventScroll:true});
+        playApgarAudio();
+      }
+
+      function cancelApgarCountdown() {
+        if (activeApgarTimeout !== null) clearTimeout(activeApgarTimeout);
+        activeApgarTimeout = null;
+        activeApgarDeadline = null;
+      }
+
+      function stopApgarTiming() {
+        cancelApgarCountdown();
+        activeApgarTime = null;
+        apgarAlarmFired = false;
+        dismissApgarTimingAlert();
+      }
+
+      function checkApgarDeadline() {
+        if (activeApgarDeadline === null || apgarAlarmFired || Date.now() < activeApgarDeadline) return;
+        const current = activeApgarTime;
+        if (!current) return;
+        // Não presumir necessidade do 10º minuto com o 5º ainda incompleto.
+        if (current === '5min') {
+          const fifthTotal = calculateCompletedTotal(getRawValuesForTime('5min'));
+          if (fifthTotal === null) return;
+          if (fifthTotal >= 7) { stopApgarTiming(); return; }
+        }
+        const next = APGAR_NEXT_TIMES[current];
+        if (!next) return;
+        // Não solicitar um minuto que já começou a ser preenchido.
+        if (getRawValuesForTime(next).some(value => parseScoreValue(value) !== null)) {
+          cancelApgarCountdown();
+          apgarAlarmFired = true;
+          return;
+        }
+        cancelApgarCountdown();
+        apgarAlarmFired = true;
+        showApgarTimingAlert(next);
+      }
+
+      function handleApgarTimingSelection(field) {
+        // Somente a escolha efetiva de um escore inicia ou troca o cronômetro.
+        if (parseScoreValue(field.value) === null) return;
+        prepareApgarAudio();
+        const selectedTime = field.dataset.tempo;
+        if (activeApgarTime !== selectedTime) {
+          cancelApgarCountdown();
+          dismissApgarTimingAlert();
+          activeApgarTime = selectedTime;
+          apgarAlarmFired = false;
+          const duration = APGAR_ALERT_INTERVALS[selectedTime];
+          activeApgarDeadline = duration ? Date.now() + duration : null;
+          if (duration) activeApgarTimeout = setTimeout(checkApgarDeadline, duration);
+        }
+        // A decisão sobre o 10º minuto depende sempre do Apgar COMPLETO do 5º.
+        const fifthTotal = calculateCompletedTotal(getRawValuesForTime('5min'));
+        if (fifthTotal !== null && fifthTotal >= 7) {
+          stopApgarTiming();
+          return;
+        }
+        // Se o 5º estava incompleto no vencimento, avaliar ao terminar os critérios.
+        checkApgarDeadline();
       }
 
       function clearAllSelections() {
@@ -1155,21 +1348,24 @@
          notice.classList.toggle('is-hidden', !recoveryNoticeType);
          notice.classList.toggle('warning', recoveryNoticeType === 'review');
          if (!recoveryNoticeType) return;
-         const keys = {recovered:['restoredTitle','restoredInstruction'],preexisting:['preexistingTitle','preexistingInstruction'],review:['reviewTitle','reviewInstruction'],previous:['previousTitle','previousInstruction']};
+         const keys = {recovered:['restored_title','restored_instruction'],preexisting:['preexisting_title','preexisting_instruction'],review:['review_title','review_instruction'],previous:['previous_title','previous_instruction']};
          const [title,instruction] = keys[recoveryNoticeType];
          document.getElementById('restoredDataTitle').textContent=t(title);
          document.getElementById('restoredDataInstruction').textContent=t(instruction);
           const secondLine=document.getElementById('restoredDataInstructionSecond');
           secondLine.classList.toggle('is-hidden',recoveryNoticeType!=='previous');
-          secondLine.textContent=recoveryNoticeType==='previous'?t('previousInstructionSecond'):'';
+          secondLine.textContent=recoveryNoticeType==='previous'?t('previous_instruction_second'):'';
          document.getElementById('restoredDataIcon').innerHTML = recoveryNoticeType === 'review' ? '<path d="M12 3 2 21h20L12 3zM12 9v5M12 18h.01"/>' : '<circle cx="12" cy="12" r="10"/><path d="M12 11v5M12 8h.01"/>';
        }
        function setRecoveryNotice(type) {recoveryNoticeType=type;renderRecoveryNotice();}
        function hasClinicalSelections(){return Array.from(document.querySelectorAll('select[data-tempo]')).some(el=>el.value!=='');}
        function refreshRecoveryNoticeAfterEdit(){
          if (!recoveryNoticeType) return;
-         if (!hasClinicalSelections()) setRecoveryNotice(null);
-         else setRecoveryNotice(null);
+         if (document.querySelector('select.recovery-invalid')) {
+           setRecoveryNotice('review');
+           return;
+         }
+         setRecoveryNotice(null);
        }
 function restoreCurrentState() {
         let snapshot;
@@ -1202,18 +1398,44 @@ function restoreCurrentState() {
 
       // bootstrap
 function handleClearClick() {
+        stopApgarTiming();
         clearAllSelections();
                  setRecoveryNotice(null);
         persistCurrentState();
       }
 
+      function firstPendingInEarlierTime(field) {
+        const currentIndex = TIMES.findIndex(time => time.id === field.dataset.tempo);
+        if (currentIndex < 0) return null;
+        for (let i = 0; i < currentIndex; i++) {
+          const card = getTimeCardElement(TIMES[i].id);
+          if (card.classList.contains('is-hidden')) continue;
+          const pending = getSelectElementsForTime(TIMES[i].id)
+            .find(select => !select.disabled && select.value === '');
+          if (pending) return pending;
+        }
+        return null;
+      }
+
+      function rejectPrematureTimeSelection(field) {
+        const pending = firstPendingInEarlierTime(field);
+        if (!pending) return false;
+        field.value = focusEntryValues.has(field) ? focusEntryValues.get(field) : '';
+        pending.focus({ preventScroll: true });
+        positionFocusedControl(pending);
+        return true;
+      }
+
       function handleFieldChange(event) {
         if (event.target.matches('select[data-tempo]')) {
                      const field = event.target;
+           if (rejectPrematureTimeSelection(field)) return;
+           focusEntryValues.set(field, field.value);
            field.classList.remove('recovery-invalid');
            if (focusEntryValues.get(field) === '' && field.value !== '') justCompleted.add(field);
           else justCompleted.delete(field);
                      calculateAllTimes();
+           handleApgarTimingSelection(field);
            refreshRecoveryNoticeAfterEdit();
            persistCurrentState();
            if (tabSelection !== field) {
@@ -1223,33 +1445,37 @@ function handleClearClick() {
       }
 
       function focusNextSelection(currentSelect) {
-        if (currentSelect.value === '') return;
-        const currentTimeId = currentSelect.dataset.tempo;
-        const currentFields = getSelectElementsForTime(currentTimeId).filter(el => !el.disabled);
-        const currentIndex = currentFields.indexOf(currentSelect);
-        if (currentIndex < 0) return;
-
-        // Stay within the same minute until every criterion is selected.
-        // After editing an earlier item, prefer the next empty item; if there
-        // is none ahead, revisit the first still-empty item in this minute.
-        const missing = currentFields.filter(el => el.value === '');
-        let nextSelect;
-        if (missing.length) {
-          nextSelect = currentFields.slice(currentIndex + 1).find(el => el.value === '') || missing[0];
-        } else {
-          // Only a fully completed minute may advance to the next visible minute.
-          const visibleTimeIds = TIMES.filter(time =>
-            !getTimeCardElement(time.id).classList.contains('is-hidden')).map(time => time.id);
-          const nextTimeId = visibleTimeIds[visibleTimeIds.indexOf(currentTimeId) + 1];
-          if (nextTimeId) {
-            const nextFields = getSelectElementsForTime(nextTimeId).filter(el => !el.disabled);
-            nextSelect = nextFields.find(el => el.value === '') || nextFields[0];
+        if (currentSelect.value === '') {
+          positionFocusedControl(currentSelect);
+          return;
+        }
+        // Completar os critérios do minuto atual antes de avançar ao próximo.
+        // Se houver pendência em minuto anterior, retornar a ela primeiro.
+        const visibleTimes = TIMES.filter(time =>
+          !getTimeCardElement(time.id).classList.contains('is-hidden'));
+        const currentTimeIndex = visibleTimes.findIndex(time =>
+          getSelectElementsForTime(time.id).includes(currentSelect));
+        if (currentTimeIndex < 0) return;
+        const eligibleFields = time => getSelectElementsForTime(time.id)
+          .filter(field => !field.disabled);
+        let nextSelect = null;
+        for (let i = 0; i <= currentTimeIndex; i++) {
+          const fields = eligibleFields(visibleTimes[i]);
+          nextSelect = fields.find(field => field.value === '');
+          if (nextSelect) break;
+        }
+        if (!nextSelect) {
+          for (let i = currentTimeIndex + 1; i < visibleTimes.length; i++) {
+            nextSelect = eligibleFields(visibleTimes[i]).find(field => field.value === '');
+            if (nextSelect) break;
           }
         }
-        // Never jump to the summary as a consequence of selecting a field.
-        if (!nextSelect || nextSelect === currentSelect) return;
-        nextSelect.focus({ preventScroll: true });
-        positionFocusedControl(nextSelect);
+        if (nextSelect) {
+          nextSelect.focus({ preventScroll: true });
+          positionFocusedControl(nextSelect);
+        } else {
+          currentSelect.blur();
+        }
       }
 
       function handleSelectionKeyDown(event) {
@@ -1282,13 +1508,23 @@ function handleClearClick() {
       }
 
       function bindEvents() {
+        document.getElementById('apgarTimingClose').addEventListener('click', dismissApgarTimingAlert);
         DOM.clearButton.addEventListener('click', handleClearClick);
                  document.getElementById('btnVerResumo').addEventListener('click', scrollToSummary);
          document.getElementById('btnTopoEntrada').addEventListener('click', scrollToTop);
         document.getElementById('btnTopoRodape').addEventListener('click', scrollToTop);
+        document.getElementById('btnTopoResumo').addEventListener('click', scrollToTop);
         document.addEventListener('focusin', trackFieldFocus);
         document.getElementById('btnLimparInferior').addEventListener('click', handleClearClick);
-        document.getElementById('languageSelect').addEventListener('change', handleLanguageChange);
+        document.addEventListener('pointerdown', event => {
+          const field = event.target.closest('select[data-tempo]');
+          if (!field) return;
+          const pending = firstPendingInEarlierTime(field);
+          if (!pending) return;
+          event.preventDefault();
+          pending.focus({ preventScroll: true });
+          positionFocusedControl(pending);
+        }, true);
         document.addEventListener('change', handleFieldChange);
         document.addEventListener('keydown', handleSelectionKeyDown);
         document.addEventListener('keyup', handleSelectionKeyUp);
@@ -1296,12 +1532,12 @@ function handleClearClick() {
         window.addEventListener('pagehide', persistCurrentState);
         document.addEventListener('visibilitychange', () => {
           if (document.visibilityState === 'hidden') persistCurrentState();
+          else checkApgarDeadline();
         });
       }
 
       function initializeScreen() {
-        currentLanguage = readLanguagePreference();
-        updateStaticLanguage();
+        updateStaticText();
         buildInterface();
         bindEvents();
                  if (!restoreCurrentState()) {
@@ -1316,6 +1552,30 @@ function handleClearClick() {
       initializeScreen();
     })();
   </script>
+<script>
+/* O botão Sair usa a ponte nativa quando disponível; em navegador há fallback seguro. */
+(() => {
+  'use strict';
+  const exit = document.getElementById('btnSair');
+  if (!exit) return;
+  exit.addEventListener('click', () => {
+    try {
+      if (window.AndroidApp && typeof window.AndroidApp.exitApp === 'function') {
+        window.AndroidApp.exitApp();
+        return;
+      }
+    } catch (_error) { /* Sem ponte Android disponível. */ }
+    if (window.history.length > 1) {
+      window.history.back();
+      return;
+    }
+    try { window.close(); } catch (_error) { /* O navegador pode bloquear o fechamento. */ }
+    if (!window.closed) {
+      window.alert(window.ApgarUIGetText ? window.ApgarUIGetText('browser_exit') : 'O navegador não permite fechar esta aba automaticamente. Feche-a pelos controles do navegador.');
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
