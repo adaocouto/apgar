@@ -1,6 +1,6 @@
 <!-- NomeDoApp = "Cálculo do APGAR" -->
-<!-- AndroidVersionName = "1.15.11.08"; VersionName = "1.15.11.08" -->
-<!-- AndroidVersionCode = "263122227"; VersionCode = "263122227"; Timestamp = "2026-11-08T22:27:32-03:00" -->
+<!-- AndroidVersionName = "1.15.11.26"; VersionName = "1.15.11.26" -->
+<!-- AndroidVersionCode = "263301730"; VersionCode = "263301730"; Timestamp = "2026-11-26T17:30:44.957620-03:00" -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -572,12 +572,23 @@ body { padding-bottom:0; }
     .apgar-timing-close{min-height:44px;min-width:110px;padding:10px 18px;border:0;border-radius:9px;background:#1a3a6b;color:#fff;font:700 1rem Arial,Helvetica,sans-serif;cursor:pointer}
     .apgar-timing-close:focus-visible{outline:3px solid #2563a8;outline-offset:3px}
 
+
+    /* Seletor de idioma — M06.4.1 */
+    .language-flags{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 8px}
+    .language-flags button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:2px solid transparent;border-radius:50%;background:transparent;box-sizing:border-box;cursor:pointer;touch-action:manipulation}
+    .language-flags button svg{display:block;width:28px;height:auto;flex:none}
+    .language-flags button[aria-pressed="true"]{border-color:#2563A8}
+    .language-flags button:focus-visible{outline:3px solid #2563A8;outline-offset:2px}
 </style>
 </head>
 <body>
   <div class="wrapper">
     <header>
       <div class="espaco-antes-titulo" aria-hidden="true"></div>
+      <nav class="language-flags">
+      <button type="button" data-language="pt-BR" aria-label="Português (Brasil)" aria-pressed="true"><svg viewBox="0 0 20 14" aria-hidden="true" focusable="false"><path fill="#009B3A" d="M0 0h20v14H0z"/><path fill="#FFDF00" d="M1.7 7 10 1.7 18.3 7 10 12.3Z"/><circle cx="10" cy="7" r="3.5" fill="#002776"/><path fill="#fff" d="M6.6 6.1Q10.2 5.7 13.4 8.2L13.1 8.9Q10 6.4 6.5 6.8Z"/><polygon fill="#fff" points="10.000,9.070 10.040,9.194 10.171,9.194 10.065,9.271 10.106,9.396 10.000,9.319 9.894,9.396 9.935,9.271 9.829,9.194 9.960,9.194"/><polygon fill="#fff" points="7.400,7.150 7.434,7.254 7.543,7.254 7.454,7.318 7.488,7.421 7.400,7.357 7.312,7.421 7.346,7.318 7.257,7.254 7.366,7.254"/><polygon fill="#fff" points="8.100,8.080 8.127,8.163 8.214,8.163 8.144,8.214 8.171,8.297 8.100,8.246 8.029,8.297 8.056,8.214 7.986,8.163 8.073,8.163"/><polygon fill="#fff" points="8.600,8.870 8.629,8.960 8.724,8.960 8.647,9.015 8.676,9.105 8.600,9.050 8.524,9.105 8.553,9.015 8.476,8.960 8.571,8.960"/><polygon fill="#fff" points="9.300,8.270 9.329,8.360 9.424,8.360 9.347,8.415 9.376,8.505 9.300,8.450 9.224,8.505 9.253,8.415 9.176,8.360 9.271,8.360"/><polygon fill="#fff" points="10.600,8.370 10.629,8.460 10.724,8.460 10.647,8.515 10.676,8.605 10.600,8.550 10.524,8.605 10.553,8.515 10.476,8.460 10.571,8.460"/><polygon fill="#fff" points="11.500,8.580 11.527,8.663 11.614,8.663 11.544,8.714 11.571,8.797 11.500,8.746 11.429,8.797 11.456,8.714 11.386,8.663 11.473,8.663"/><polygon fill="#fff" points="12.400,7.740 12.436,7.851 12.552,7.851 12.458,7.919 12.494,8.029 12.400,7.961 12.306,8.029 12.342,7.919 12.248,7.851 12.364,7.851"/><polygon fill="#fff" points="11.800,8.980 11.827,9.063 11.914,9.063 11.844,9.114 11.871,9.197 11.800,9.146 11.729,9.197 11.756,9.114 11.686,9.063 11.773,9.063"/><polygon fill="#fff" points="12.700,6.970 12.729,7.060 12.824,7.060 12.747,7.115 12.776,7.205 12.700,7.150 12.624,7.205 12.653,7.115 12.576,7.060 12.671,7.060"/><polygon fill="#fff" points="10.300,7.670 10.329,7.760 10.424,7.760 10.347,7.815 10.376,7.905 10.300,7.850 10.224,7.905 10.253,7.815 10.176,7.760 10.271,7.760"/><polygon fill="#fff" points="11.700,5.270 11.729,5.360 11.824,5.360 11.747,5.415 11.776,5.505 11.700,5.450 11.624,5.505 11.653,5.415 11.576,5.360 11.671,5.360"/></svg></button>
+      <button type="button" data-language="en-US" aria-label="English (United States)" aria-pressed="false"><svg viewBox="0 0 190 100" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h190v100H0z"/><rect x="0" y="0.00000" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="15.38462" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="30.76923" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="46.15385" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="61.53846" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="76.92308" width="190" height="7.69231" fill="#B31942"/><rect x="0" y="92.30769" width="190" height="7.69231" fill="#B31942"/><path fill="#0A3161" d="M0 0h76v53.846H0z"/><polygon fill="#fff" points="6.333,2.885 6.895,4.612 8.711,4.612 7.242,5.680 7.803,7.407 6.333,6.340 4.864,7.407 5.425,5.680 3.956,4.612 5.772,4.612"/><polygon fill="#fff" points="19.000,2.885 19.561,4.612 21.378,4.612 19.908,5.680 20.469,7.407 19.000,6.340 17.531,7.407 18.092,5.680 16.622,4.612 18.439,4.612"/><polygon fill="#fff" points="31.667,2.885 32.228,4.612 34.044,4.612 32.575,5.680 33.136,7.407 31.667,6.340 30.197,7.407 30.758,5.680 29.289,4.612 31.105,4.612"/><polygon fill="#fff" points="44.333,2.885 44.895,4.612 46.711,4.612 45.242,5.680 45.803,7.407 44.333,6.340 42.864,7.407 43.425,5.680 41.956,4.612 43.772,4.612"/><polygon fill="#fff" points="57.000,2.885 57.561,4.612 59.378,4.612 57.908,5.680 58.469,7.407 57.000,6.340 55.531,7.407 56.092,5.680 54.622,4.612 56.439,4.612"/><polygon fill="#fff" points="69.667,2.885 70.228,4.612 72.044,4.612 70.575,5.680 71.136,7.407 69.667,6.340 68.197,7.407 68.758,5.680 67.289,4.612 69.105,4.612"/><polygon fill="#fff" points="12.667,8.269 13.228,9.997 15.044,9.997 13.575,11.064 14.136,12.792 12.667,11.724 11.197,12.792 11.758,11.064 10.289,9.997 12.105,9.997"/><polygon fill="#fff" points="25.333,8.269 25.895,9.997 27.711,9.997 26.242,11.064 26.803,12.792 25.333,11.724 23.864,12.792 24.425,11.064 22.956,9.997 24.772,9.997"/><polygon fill="#fff" points="38.000,8.269 38.561,9.997 40.378,9.997 38.908,11.064 39.469,12.792 38.000,11.724 36.531,12.792 37.092,11.064 35.622,9.997 37.439,9.997"/><polygon fill="#fff" points="50.667,8.269 51.228,9.997 53.044,9.997 51.575,11.064 52.136,12.792 50.667,11.724 49.197,12.792 49.758,11.064 48.289,9.997 50.105,9.997"/><polygon fill="#fff" points="63.333,8.269 63.895,9.997 65.711,9.997 64.242,11.064 64.803,12.792 63.333,11.724 61.864,12.792 62.425,11.064 60.956,9.997 62.772,9.997"/><polygon fill="#fff" points="6.333,13.654 6.895,15.381 8.711,15.381 7.242,16.449 7.803,18.176 6.333,17.109 4.864,18.176 5.425,16.449 3.956,15.381 5.772,15.381"/><polygon fill="#fff" points="19.000,13.654 19.561,15.381 21.378,15.381 19.908,16.449 20.469,18.176 19.000,17.109 17.531,18.176 18.092,16.449 16.622,15.381 18.439,15.381"/><polygon fill="#fff" points="31.667,13.654 32.228,15.381 34.044,15.381 32.575,16.449 33.136,18.176 31.667,17.109 30.197,18.176 30.758,16.449 29.289,15.381 31.105,15.381"/><polygon fill="#fff" points="44.333,13.654 44.895,15.381 46.711,15.381 45.242,16.449 45.803,18.176 44.333,17.109 42.864,18.176 43.425,16.449 41.956,15.381 43.772,15.381"/><polygon fill="#fff" points="57.000,13.654 57.561,15.381 59.378,15.381 57.908,16.449 58.469,18.176 57.000,17.109 55.531,18.176 56.092,16.449 54.622,15.381 56.439,15.381"/><polygon fill="#fff" points="69.667,13.654 70.228,15.381 72.044,15.381 70.575,16.449 71.136,18.176 69.667,17.109 68.197,18.176 68.758,16.449 67.289,15.381 69.105,15.381"/><polygon fill="#fff" points="12.667,19.038 13.228,20.766 15.044,20.766 13.575,21.834 14.136,23.561 12.667,22.493 11.197,23.561 11.758,21.834 10.289,20.766 12.105,20.766"/><polygon fill="#fff" points="25.333,19.038 25.895,20.766 27.711,20.766 26.242,21.834 26.803,23.561 25.333,22.493 23.864,23.561 24.425,21.834 22.956,20.766 24.772,20.766"/><polygon fill="#fff" points="38.000,19.038 38.561,20.766 40.378,20.766 38.908,21.834 39.469,23.561 38.000,22.493 36.531,23.561 37.092,21.834 35.622,20.766 37.439,20.766"/><polygon fill="#fff" points="50.667,19.038 51.228,20.766 53.044,20.766 51.575,21.834 52.136,23.561 50.667,22.493 49.197,23.561 49.758,21.834 48.289,20.766 50.105,20.766"/><polygon fill="#fff" points="63.333,19.038 63.895,20.766 65.711,20.766 64.242,21.834 64.803,23.561 63.333,22.493 61.864,23.561 62.425,21.834 60.956,20.766 62.772,20.766"/><polygon fill="#fff" points="6.333,24.423 6.895,26.150 8.711,26.150 7.242,27.218 7.803,28.946 6.333,27.878 4.864,28.946 5.425,27.218 3.956,26.150 5.772,26.150"/><polygon fill="#fff" points="19.000,24.423 19.561,26.150 21.378,26.150 19.908,27.218 20.469,28.946 19.000,27.878 17.531,28.946 18.092,27.218 16.622,26.150 18.439,26.150"/><polygon fill="#fff" points="31.667,24.423 32.228,26.150 34.044,26.150 32.575,27.218 33.136,28.946 31.667,27.878 30.197,28.946 30.758,27.218 29.289,26.150 31.105,26.150"/><polygon fill="#fff" points="44.333,24.423 44.895,26.150 46.711,26.150 45.242,27.218 45.803,28.946 44.333,27.878 42.864,28.946 43.425,27.218 41.956,26.150 43.772,26.150"/><polygon fill="#fff" points="57.000,24.423 57.561,26.150 59.378,26.150 57.908,27.218 58.469,28.946 57.000,27.878 55.531,28.946 56.092,27.218 54.622,26.150 56.439,26.150"/><polygon fill="#fff" points="69.667,24.423 70.228,26.150 72.044,26.150 70.575,27.218 71.136,28.946 69.667,27.878 68.197,28.946 68.758,27.218 67.289,26.150 69.105,26.150"/><polygon fill="#fff" points="12.667,29.808 13.228,31.535 15.044,31.535 13.575,32.603 14.136,34.330 12.667,33.263 11.197,34.330 11.758,32.603 10.289,31.535 12.105,31.535"/><polygon fill="#fff" points="25.333,29.808 25.895,31.535 27.711,31.535 26.242,32.603 26.803,34.330 25.333,33.263 23.864,34.330 24.425,32.603 22.956,31.535 24.772,31.535"/><polygon fill="#fff" points="38.000,29.808 38.561,31.535 40.378,31.535 38.908,32.603 39.469,34.330 38.000,33.263 36.531,34.330 37.092,32.603 35.622,31.535 37.439,31.535"/><polygon fill="#fff" points="50.667,29.808 51.228,31.535 53.044,31.535 51.575,32.603 52.136,34.330 50.667,33.263 49.197,34.330 49.758,32.603 48.289,31.535 50.105,31.535"/><polygon fill="#fff" points="63.333,29.808 63.895,31.535 65.711,31.535 64.242,32.603 64.803,34.330 63.333,33.263 61.864,34.330 62.425,32.603 60.956,31.535 62.772,31.535"/><polygon fill="#fff" points="6.333,35.192 6.895,36.920 8.711,36.920 7.242,37.987 7.803,39.715 6.333,38.647 4.864,39.715 5.425,37.987 3.956,36.920 5.772,36.920"/><polygon fill="#fff" points="19.000,35.192 19.561,36.920 21.378,36.920 19.908,37.987 20.469,39.715 19.000,38.647 17.531,39.715 18.092,37.987 16.622,36.920 18.439,36.920"/><polygon fill="#fff" points="31.667,35.192 32.228,36.920 34.044,36.920 32.575,37.987 33.136,39.715 31.667,38.647 30.197,39.715 30.758,37.987 29.289,36.920 31.105,36.920"/><polygon fill="#fff" points="44.333,35.192 44.895,36.920 46.711,36.920 45.242,37.987 45.803,39.715 44.333,38.647 42.864,39.715 43.425,37.987 41.956,36.920 43.772,36.920"/><polygon fill="#fff" points="57.000,35.192 57.561,36.920 59.378,36.920 57.908,37.987 58.469,39.715 57.000,38.647 55.531,39.715 56.092,37.987 54.622,36.920 56.439,36.920"/><polygon fill="#fff" points="69.667,35.192 70.228,36.920 72.044,36.920 70.575,37.987 71.136,39.715 69.667,38.647 68.197,39.715 68.758,37.987 67.289,36.920 69.105,36.920"/><polygon fill="#fff" points="12.667,40.577 13.228,42.304 15.044,42.304 13.575,43.372 14.136,45.099 12.667,44.032 11.197,45.099 11.758,43.372 10.289,42.304 12.105,42.304"/><polygon fill="#fff" points="25.333,40.577 25.895,42.304 27.711,42.304 26.242,43.372 26.803,45.099 25.333,44.032 23.864,45.099 24.425,43.372 22.956,42.304 24.772,42.304"/><polygon fill="#fff" points="38.000,40.577 38.561,42.304 40.378,42.304 38.908,43.372 39.469,45.099 38.000,44.032 36.531,45.099 37.092,43.372 35.622,42.304 37.439,42.304"/><polygon fill="#fff" points="50.667,40.577 51.228,42.304 53.044,42.304 51.575,43.372 52.136,45.099 50.667,44.032 49.197,45.099 49.758,43.372 48.289,42.304 50.105,42.304"/><polygon fill="#fff" points="63.333,40.577 63.895,42.304 65.711,42.304 64.242,43.372 64.803,45.099 63.333,44.032 61.864,45.099 62.425,43.372 60.956,42.304 62.772,42.304"/><polygon fill="#fff" points="6.333,45.961 6.895,47.689 8.711,47.689 7.242,48.757 7.803,50.484 6.333,49.416 4.864,50.484 5.425,48.757 3.956,47.689 5.772,47.689"/><polygon fill="#fff" points="19.000,45.961 19.561,47.689 21.378,47.689 19.908,48.757 20.469,50.484 19.000,49.416 17.531,50.484 18.092,48.757 16.622,47.689 18.439,47.689"/><polygon fill="#fff" points="31.667,45.961 32.228,47.689 34.044,47.689 32.575,48.757 33.136,50.484 31.667,49.416 30.197,50.484 30.758,48.757 29.289,47.689 31.105,47.689"/><polygon fill="#fff" points="44.333,45.961 44.895,47.689 46.711,47.689 45.242,48.757 45.803,50.484 44.333,49.416 42.864,50.484 43.425,48.757 41.956,47.689 43.772,47.689"/><polygon fill="#fff" points="57.000,45.961 57.561,47.689 59.378,47.689 57.908,48.757 58.469,50.484 57.000,49.416 55.531,50.484 56.092,48.757 54.622,47.689 56.439,47.689"/><polygon fill="#fff" points="69.667,45.961 70.228,47.689 72.044,47.689 70.575,48.757 71.136,50.484 69.667,49.416 68.197,50.484 68.758,48.757 67.289,47.689 69.105,47.689"/></svg></button>
+    </nav>
       <div class="hero-apgar">
         <h1><span class="app-title-emoji" aria-hidden="true">👶</span><span id="appTitle" data-i18n="page_title">Cálculo do Apgar</span></h1>
         <p id="appSubtitle" data-i18n="subtitle">Preencha os sinais avaliados em cada minuto do exame.</p>
@@ -623,7 +634,7 @@ body { padding-bottom:0; }
         <ol class="reference-list">
           <li>AMERICAN ACADEMY OF PEDIATRICS; AMERICAN COLLEGE OF OBSTETRICIANS AND GYNECOLOGISTS. The Apgar Score. <em>Pediatrics</em>, v. 136, n. 4, p. 819-822, 2015. DOI: 10.1542/peds.2015-2651. <span class="reference-available">Disponível em:</span> <a href="https://publications.aap.org/pediatrics/article/136/4/819/73821/The-Apgar-Score" target="_blank" rel="noopener noreferrer">https://publications.aap.org/pediatrics/article/136/4/819/73821/The-Apgar-Score</a>. <span class="reference-access">Acesso em: 26 out. 2026.</span></li>
           <li>ALMEIDA, Maria Fernanda Branco de; GUINSBURG, Ruth; COORDENADORES ESTADUAIS DO PRN-SBP; GRUPO EXECUTIVO DO PRN-SBP; DEPARTAMENTO DE NEONATOLOGIA DA SBP. <em>Reanimação do recém-nascido ≥34 semanas em sala de parto: Diretrizes 2026 da Sociedade Brasileira de Pediatria</em>. Rio de Janeiro: SBP, 2026. 58 f. DOI: <a href="https://doi.org/10.25060/PRN-SBP-2026-1" target="_blank" rel="noopener noreferrer">10.25060/PRN-SBP-2026-1</a>. <span class="reference-available">Disponível em:</span> <a href="https://www.sbp.com.br/wp-content/uploads/2026/06/PRN-SBP-Diretrizes-2026-Reanimacao-RN-igual-maior-34-semanas-12junho2026.pdf" target="_blank" rel="noopener noreferrer">https://www.sbp.com.br/wp-content/uploads/2026/06/PRN-SBP-Diretrizes-2026-Reanimacao-RN-igual-maior-34-semanas-12junho2026.pdf</a>. <span class="reference-access">Acesso em: 29 out. 2026.</span></li>
-          <li>AMERICAN ACADEMY OF PEDIATRICS (AAP). Neonatal Resuscitation Program (NRP). <span>Página oficial do programa de reanimação neonatal.</span> <span class="reference-available">Disponível em:</span> <a href="https://www.aap.org/en/learning/neonatal-resuscitation-program/" target="_blank" rel="noopener noreferrer">https://www.aap.org/en/learning/neonatal-resuscitation-program/</a>. <span class="reference-access">Acesso em: 26 out. 2026.</span></li>
+          <li>AMERICAN ACADEMY OF PEDIATRICS (AAP). Neonatal Resuscitation Program (NRP). <span id="referenceNrpNote" data-i18n="reference_nrp_note">Página oficial do programa de reanimação neonatal.</span> <span class="reference-available">Disponível em:</span> <a href="https://www.aap.org/en/learning/neonatal-resuscitation-program/" target="_blank" rel="noopener noreferrer">https://www.aap.org/en/learning/neonatal-resuscitation-program/</a>. <span class="reference-access">Acesso em: 26 out. 2026.</span></li>
           <li>APGAR, Virginia. A proposal for a new method of evaluation of the newborn infant. <em>Current Researches in Anesthesia &amp; Analgesia</em>, v. 32, n. 4, p. 260-267, 1953. PMID: 13083014. <span class="reference-available">Disponível em:</span> <a href="https://pubmed.ncbi.nlm.nih.gov/13083014/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/13083014/</a>. <span class="reference-access">Acesso em: 26 out. 2026.</span></li>
         </ol>
       </div>
@@ -649,7 +660,7 @@ body { padding-bottom:0; }
 </a>
 
     <div class="versao-rodape">
-      <div class="signature-block"><strong id="developerName" data-i18n="developer">Desenvolvido por Adão L. L. Couto</strong><br><span class="version-name">1.15.11.08</span></div>
+      <div class="signature-block"><strong id="developerName" data-i18n="developer">Desenvolvido por Adão L. L. Couto</strong><br><span class="version-name">1.15.11.26</span></div>
       <button type="button" class="btn btn-topo" id="btnTopoRodape" aria-label="Voltar ao início" title="Voltar ao início">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
       </button>
@@ -664,7 +675,8 @@ body { padding-bottom:0; }
       <button type="button" class="apgar-timing-close" id="apgarTimingClose">Fechar</button>
     </div>
   </div>
-  <script id="android-i18n-catalog" type="application/json">{"pt-BR":{"page_title":"Cálculo do Apgar","subtitle":"Preencha os sinais avaliados em cada minuto do exame.","reset":"Limpar","reset_top":"Limpar dados","back_to_top":"Voltar ao início","restored_title":"Dados recuperados","restored_instruction":"Dados da sessão anterior recuperados. Confira as informações antes de continuar.","preexisting_title":"Dados preexistentes","preexisting_instruction":"Existem dados preenchidos. Confira os valores antes de calcular.","review_title":"Dados que exigem revisão","review_instruction":"Alguns dados recuperados precisam de revisão. Verifique os campos destacados.","previous_title":"Resultados anteriores","previous_instruction":"Dados e resultados anteriores foram recuperados.","previous_instruction_second":"Confirme as informações antes de utilizar os resultados.","view_summary":"Ir ao resumo","followup":"Apgar inferior a 7 no 5º minuto: registre também a pontuação a cada 5 minutos, até o 20º minuto.","scoring":"Pontuação por tempo","summary":"Resumo","select":"Selecione","severe":"Pontuação baixa (0 a 3).","moderate":"Pontuação intermediária (4 a 6).","good":"Pontuação de 7 a 10.","clinical_note":"O Apgar descreve o estado do recém-nascido em cada momento. Isoladamente, não determina reanimação, diagnóstico de asfixia ou prognóstico individual. Registre as intervenções de reanimação realizadas.","reference":"Referências","available":"Disponível em:","legal_title":"Aviso Legal e Isenção de Responsabilidade","privacy_title":"Política de Privacidade","developer":"Desenvolvido por Adão L. L. Couto","legal":"Este software e todas as informações nele contidas são fornecidos exclusivamente com propósitos educacionais e de auxílio à referência médica. ESTE SISTEMA NÃO SUBSTITUI O JULGAMENTO CLÍNICO INDIVIDUAL, A ANAMNESE E O EXAME FÍSICO. As informações aqui apresentadas não devem ser utilizadas isoladamente para o diagnóstico, conduta ou tratamento de pacientes. A responsabilidade final por qualquer decisão clínica, prescrição ou intervenção é exclusiva do profissional de saúde assistente, devidamente habilitado. Os desenvolvedores não garantem a precisão absoluta de todos os dados e isentam-se de responsabilidade por quaisquer danos diretos, indiretos, materiais ou morais que resultem do uso inadequado, interpretação equivocada ou confiança exclusiva nas informações deste sistema. Pacientes e indivíduos leigos que utilizarem este software devem sempre buscar a orientação de um médico qualificado antes de tomar qualquer decisão sobre sua saúde.","time_1min":"1º minuto","time_5min":"5º minuto","time_10min":"10º minuto","time_15min":"15º minuto","time_20min":"20º minuto","criterion_fc":"Frequência cardíaca","option_fc_0":"Ausente","option_fc_1":"Abaixo de 100 bpm","option_fc_2":"100 bpm ou mais","criterion_resp":"Esforço respiratório","option_resp_0":"Ausente","option_resp_1":"Respiração irregular","option_resp_2":"Respiração regular / choro forte","criterion_tonus":"Tônus muscular","option_tonus_0":"Flácido","option_tonus_1":"Alguma flexão de extremidades","option_tonus_2":"Boa flexão / movimentos ativos","criterion_reflexo":"Irritabilidade reflexa","option_reflexo_0":"Sem resposta","option_reflexo_1":"Careta","option_reflexo_2":"Choro ou movimento de retirada","criterion_cor":"Cor","option_cor_0":"Cianose ou palidez","option_cor_1":"Acrocianose","option_cor_2":"Rosado","app_name":"Cálculo do Apgar","exit_button":"Sair","terms_title":"Termos de Serviço","reference_access_26":"Acesso em: 26 out. 2026.","reference_access_29":"Acesso em: 29 out. 2026.","progress_template":"%1$s de %2$s critérios preenchidos","partial_result_template":"Soma parcial: %1$s/10. %2$s. Ainda não é o escore Apgar definitivo.","interpretation_template":"%1$s Escore total: %2$s/10.","partial_badge":"%1$s (parcial)","browser_exit":"O navegador não permite fechar esta aba automaticamente. Feche-a pelos controles do navegador.","native_renderer_error":"Não foi possível recuperar a visualização do aplicativo.","native_no_browser":"Nenhum navegador disponível para abrir o link.","default_text":"Sem classificação ainda.","announcement_template":"%1$s: %2$s"}}</script>
+  <script id="android-i18n-catalog" type="application/json">{"pt-BR":{"page_title":"Cálculo do Apgar","subtitle":"Preencha os sinais avaliados em cada minuto do exame.","reset":"Limpar","reset_top":"Limpar dados","back_to_top":"Voltar ao início","restored_title":"Dados recuperados","restored_instruction":"Dados da sessão anterior recuperados. Confira as informações antes de continuar.","preexisting_title":"Dados preexistentes","preexisting_instruction":"Existem dados preenchidos. Confira os valores antes de calcular.","review_title":"Dados que exigem revisão","review_instruction":"Alguns dados recuperados precisam de revisão. Verifique os campos destacados.","previous_title":"Resultados anteriores","previous_instruction":"Dados e resultados anteriores foram recuperados.","previous_instruction_second":"Confirme as informações antes de utilizar os resultados.","view_summary":"Ir ao resumo","followup":"Apgar inferior a 7 no 5º minuto: registre também a pontuação a cada 5 minutos, até o 20º minuto.","scoring":"Pontuação por tempo","summary":"Resumo","select":"Selecione","severe":"Pontuação baixa (0 a 3).","moderate":"Pontuação intermediária (4 a 6).","good":"Pontuação de 7 a 10.","clinical_note":"O Apgar descreve o estado do recém-nascido em cada momento. Isoladamente, não determina reanimação, diagnóstico de asfixia ou prognóstico individual. Registre as intervenções de reanimação realizadas.","reference":"Referências","available":"Disponível em:","legal_title":"Aviso Legal e Isenção de Responsabilidade","privacy_title":"Política de Privacidade","developer":"Desenvolvido por Adão L. L. Couto","legal":"Este software e todas as informações nele contidas são fornecidos exclusivamente com propósitos educacionais e de auxílio à referência médica. ESTE SISTEMA NÃO SUBSTITUI O JULGAMENTO CLÍNICO INDIVIDUAL, A ANAMNESE E O EXAME FÍSICO. As informações aqui apresentadas não devem ser utilizadas isoladamente para o diagnóstico, conduta ou tratamento de pacientes. A responsabilidade final por qualquer decisão clínica, prescrição ou intervenção é exclusiva do profissional de saúde assistente, devidamente habilitado. Os desenvolvedores não garantem a precisão absoluta de todos os dados e isentam-se de responsabilidade por quaisquer danos diretos, indiretos, materiais ou morais que resultem do uso inadequado, interpretação equivocada ou confiança exclusiva nas informações deste sistema. Pacientes e indivíduos leigos que utilizarem este software devem sempre buscar a orientação de um médico qualificado antes de tomar qualquer decisão sobre sua saúde.","time_1min":"1º minuto","time_5min":"5º minuto","time_10min":"10º minuto","time_15min":"15º minuto","time_20min":"20º minuto","criterion_fc":"Frequência cardíaca","option_fc_0":"Ausente","option_fc_1":"Abaixo de 100 bpm","option_fc_2":"100 bpm ou mais","criterion_resp":"Esforço respiratório","option_resp_0":"Ausente","option_resp_1":"Respiração irregular","option_resp_2":"Respiração regular / choro forte","criterion_tonus":"Tônus muscular","option_tonus_0":"Flácido","option_tonus_1":"Alguma flexão de extremidades","option_tonus_2":"Boa flexão / movimentos ativos","criterion_reflexo":"Irritabilidade reflexa","option_reflexo_0":"Sem resposta","option_reflexo_1":"Careta","option_reflexo_2":"Choro ou movimento de retirada","criterion_cor":"Cor","option_cor_0":"Cianose ou palidez","option_cor_1":"Acrocianose","option_cor_2":"Rosado","app_name":"Cálculo do APGAR","exit_button":"Sair","terms_title":"Termos de Serviço","reference_access_26":"Acesso em: 26 out. 2026.","reference_access_29":"Acesso em: 29 out. 2026.","progress_template":"%1$s de %2$s critérios preenchidos","partial_result_template":"Soma parcial: %1$s/10. %2$s. Ainda não é o escore Apgar definitivo.","interpretation_template":"%1$s Escore total: %2$s/10.","partial_badge":"%1$s (parcial)","browser_exit":"O navegador não permite fechar esta aba automaticamente. Feche-a pelos controles do navegador.","native_renderer_error":"Não foi possível recuperar a visualização do aplicativo.","native_no_browser":"Nenhum navegador disponível para abrir o link.","default_text":"Sem classificação ainda.","announcement_template":"%1$s: %2$s","timing_title":"Hora da próxima avaliação","timing_close":"Fechar","timing_message":"Realize a avaliação do %1$s.","reference_nrp_note":"Página oficial do programa de reanimação neonatal."}}</script>
+  <script id="apgar-i18n-en-US" type="application/json">{"en-US":{"page_title":"Apgar Score Calculator","subtitle":"Enter the signs assessed at each minute of the examination.","reset":"Clear","reset_top":"Clear data","back_to_top":"Back to top","restored_title":"Recovered data","restored_instruction":"Data from the previous session have been recovered. Check the information before continuing.","preexisting_title":"Preexisting data","preexisting_instruction":"Some data are already entered. Check the values before calculating.","review_title":"Data requiring review","review_instruction":"Some recovered data need review. Check the highlighted fields.","previous_title":"Previous results","previous_instruction":"Previous data and results have been recovered.","previous_instruction_second":"Confirm the information before using the results.","view_summary":"Go to summary","followup":"Apgar score below 7 at 5 minutes: also record the score every 5 minutes through 20 minutes.","scoring":"Score by time","summary":"Summary","select":"Select","severe":"Low score (0 to 3).","moderate":"Intermediate score (4 to 6).","good":"Score of 7 to 10.","clinical_note":"The Apgar score describes the newborn’s condition at each time point. On its own, it does not determine resuscitation, a diagnosis of asphyxia, or individual prognosis. Record the resuscitation interventions performed.","reference":"References","available":"Available at:","legal_title":"Legal Notice and Disclaimer","privacy_title":"Privacy Policy","developer":"Developed by Adão L. L. Couto","legal":"This software and all information contained herein are provided exclusively for educational purposes and as a medical reference aid. THIS SYSTEM DOES NOT REPLACE INDIVIDUAL CLINICAL JUDGMENT, MEDICAL HISTORY, OR PHYSICAL EXAMINATION. The information presented here must not be used in isolation for the diagnosis, clinical management, or treatment of patients. Final responsibility for any clinical decision, prescription, or intervention rests exclusively with the duly qualified attending healthcare professional. The developers do not guarantee the absolute accuracy of all data and disclaim liability for any direct, indirect, material, or non-material damages resulting from improper use, misinterpretation, or exclusive reliance on the information in this system. Patients and laypersons using this software should always seek guidance from a qualified physician before making any decisions about their health.","time_1min":"1st minute","time_5min":"5th minute","time_10min":"10th minute","time_15min":"15th minute","time_20min":"20th minute","criterion_fc":"Heart rate","option_fc_0":"Absent","option_fc_1":"Below 100 bpm","option_fc_2":"100 bpm or more","criterion_resp":"Respiratory effort","option_resp_0":"Absent","option_resp_1":"Irregular breathing","option_resp_2":"Regular breathing / strong cry","criterion_tonus":"Muscle tone","option_tonus_0":"Flaccid","option_tonus_1":"Some flexion of the extremities","option_tonus_2":"Good flexion / active movements","criterion_reflexo":"Reflex irritability","option_reflexo_0":"No response","option_reflexo_1":"Grimace","option_reflexo_2":"Cry or withdrawal movement","criterion_cor":"Color","option_cor_0":"Cyanosis or pallor","option_cor_1":"Acrocyanosis","option_cor_2":"Pink","app_name":"Apgar Score Calculator","exit_button":"Exit","terms_title":"Terms of Service","reference_access_26":"Accessed: Oct. 26, 2026.","reference_access_29":"Accessed: Oct. 29, 2026.","progress_template":"%1$s of %2$s criteria completed","partial_result_template":"Partial sum: %1$s/10. %2$s. This is not yet the final Apgar score.","interpretation_template":"%1$s Total score: %2$s/10.","partial_badge":"%1$s (partial)","browser_exit":"The browser does not allow this tab to be closed automatically. Close it using the browser controls.","native_renderer_error":"The application view could not be restored.","native_no_browser":"No browser available to open the link.","default_text":"Not yet classified.","announcement_template":"%1$s: %2$s","timing_title":"Time for the next assessment","timing_close":"Close","timing_message":"Perform the assessment at the %1$s.","reference_nrp_note":"Official page of the Neonatal Resuscitation Program."}}</script>
   <script>
     (() => {
       'use strict';
@@ -728,8 +740,29 @@ body { padding-bottom:0; }
 
       // Catálogo pt-BR standalone; strings Android têm precedência quando entregues pelo host.
       const FALLBACK_TEXTS = JSON.parse(document.getElementById('android-i18n-catalog').textContent)['pt-BR'];
-      let resolvedTexts = Object.assign({}, FALLBACK_TEXTS);
-      let resolvedLocale = 'pt-BR';
+      const ENGLISH_TEXTS = JSON.parse(document.getElementById('apgar-i18n-en-US').textContent)['en-US'];
+      const hostTextsByLocale = new Map();
+      const LANGUAGE_STORAGE_KEY = 'apgar_language_v1';
+      function normalizeLocale(localeTag) {
+        if (typeof localeTag !== 'string' || !/^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(localeTag)) return 'pt-BR';
+        if (/^pt(?:-|$)/i.test(localeTag)) return 'pt-BR';
+        if (/^en(?:-|$)/i.test(localeTag)) return 'en-US';
+        return localeTag;
+      }
+      function preferredLocale() {
+        try { return localStorage.getItem(LANGUAGE_STORAGE_KEY) === 'en-US' ? 'en-US' : 'pt-BR'; }
+        catch (_) { return 'pt-BR'; }
+      }
+      function localeTexts(locale) {
+        return Object.assign({}, FALLBACK_TEXTS, locale === 'en-US' ? ENGLISH_TEXTS : {}, hostTextsByLocale.get(locale));
+      }
+      let resolvedLocale = preferredLocale();
+      let resolvedTexts = localeTexts(resolvedLocale);
+      function syncLanguageFlags() {
+        document.querySelectorAll('.language-flags [data-language]').forEach(button => {
+          button.setAttribute('aria-pressed', String(button.dataset.language === resolvedLocale));
+        });
+      }
       function t(key, ...args) {
         const template = Object.prototype.hasOwnProperty.call(resolvedTexts, key) ? resolvedTexts[key] : (FALLBACK_TEXTS[key] || key);
         return template.replace(/%([1-9]\d*)\$s/g, (_match, index) => args[Number(index) - 1] === undefined ? _match : String(args[Number(index) - 1]));
@@ -743,31 +776,86 @@ body { padding-bottom:0; }
       // Apenas chaves conhecidas e valores string; código não é executado a partir de traduções.
       window.ApgarApplyAndroidStrings = function (data, localeTag) {
         if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
-        const nextTexts = Object.assign({}, FALLBACK_TEXTS);
+        const nextTexts = Object.create(null);
+        const placeholders = value => (value.match(/%[1-9]\d*\$s/g) || []).sort().join('|');
         for (const [key, value] of Object.entries(data)) {
-          if (Object.prototype.hasOwnProperty.call(FALLBACK_TEXTS, key) && typeof value === 'string') nextTexts[key] = value;
+          if (Object.prototype.hasOwnProperty.call(FALLBACK_TEXTS, key) && typeof value === 'string' && value.length > 0 && placeholders(value) === placeholders(FALLBACK_TEXTS[key])) nextTexts[key] = value;
         }
-        const previousSelection = new Map();
-        document.querySelectorAll('select[data-tempo]').forEach(el => previousSelection.set(el.id, el.value));
-        const focusId = document.activeElement && document.activeElement.id;
-        const oldScroll = window.scrollY;
-        resolvedTexts = nextTexts;
-        resolvedLocale = (typeof localeTag === 'string' && /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(localeTag)) ? localeTag : 'pt-BR';
-        updateStaticText();
-        buildInterface();
-        document.querySelectorAll('select[data-tempo]').forEach(el => {
-          if (previousSelection.has(el.id)) el.value = previousSelection.get(el.id);
-        });
-        calculateAllTimes();
-        renderRecoveryNotice();
-        const oldFocus = focusId && document.getElementById(focusId);
-        if (oldFocus && previousSelection.has(focusId)) oldFocus.focus({preventScroll:true});
-        window.scrollTo({top:oldScroll, behavior:'instant'});
-        return true;
+        const locale = normalizeLocale(localeTag);
+        hostTextsByLocale.set(locale, nextTexts);
+        return applyLocale(locale);
       };
+      function applyLocale(locale) {
+        const nextTexts = localeTexts(locale);
+        const changed = resolvedLocale !== locale || Object.keys(FALLBACK_TEXTS).some(key => resolvedTexts[key] !== nextTexts[key]);
+        resolvedTexts = nextTexts;
+        resolvedLocale = locale;
+        syncLanguageFlags();
+        if (!changed) {
+          document.documentElement.lang = resolvedLocale;
+          return true;
+        }
+        updateStaticText();
+        // Atualizar apenas os textos: manter os controles, seleções e estados de recuperação existentes.
+        TIMES.forEach(time => {
+          document.getElementById('titulo_' + time.id).textContent = timeTitle(time);
+          getSummaryCardElement(time.id).querySelector('.tempo').textContent = timeTitle(time);
+          CRITERIA.forEach(criterion => {
+            const id = time.id + '_' + criterion.key;
+            document.querySelector('label[for="' + id + '"]').textContent = criterionLabel(criterion);
+            const field = document.getElementById(id);
+            Array.from(field.options).forEach(option => {
+              if (option.value === '') option.textContent = t('select');
+              else {
+                const sourceOption = criterion.options.find(item => String(item.value) === option.value);
+                if (sourceOption) option.textContent = sourceOption.value + ' — ' + optionLabel(criterion, sourceOption);
+              }
+            });
+          });
+        });
+        // Atualizar somente a apresentação dos escores existentes, sem alterar o estado clínico.
+        TIMES.forEach(time => {
+          const id = time.id;
+          const rawValues = getRawValuesForTime(id);
+          const total = outputTotals.get(id);
+          const badge = getBadgeElement(id);
+          const interpretation = getInterpretationElement(id);
+          const summary = getSummaryCardElement(id);
+          if (total != null) {
+            const classification = classifyApgarTotal(total);
+            const message = formatInterpretationText(classification, total);
+            badge.setAttribute('aria-label', message);
+            interpretation.textContent = message;
+            summary.querySelector('.texto').textContent = formatSummaryText(classification);
+          } else if (countCompletedCriteria(rawValues) > 0) {
+            const partialText = formatPartialResultText(rawValues);
+            badge.setAttribute('aria-label', partialText);
+            interpretation.textContent = partialText;
+            summary.querySelector('.valor').textContent = t('partial_badge', calculatePartialTotal(rawValues));
+            summary.querySelector('.texto').textContent = partialText;
+          } else {
+            interpretation.textContent = formatProgressText(rawValues);
+            summary.querySelector('.texto').textContent = t('default_text');
+          }
+        });
+        renderRecoveryNotice();
+        if (lastAnnouncementTimeIds.length && DOM.status.textContent) {
+          DOM.status.textContent = lastAnnouncementTimeIds.map(id => {
+            const time = TIMES.find(item => item.id === id);
+            return t('announcement_template', timeTitle(time), getInterpretationElement(id).textContent);
+          }).join(' ');
+        }
+        const overlay = document.getElementById('apgarTimingOverlay');
+        if (!overlay.hidden) {
+          const nextTime = TIMES.find(item => item.id === APGAR_NEXT_TIMES[activeApgarTime]);
+          if (nextTime) document.getElementById('apgarTimingMessage').textContent = t('timing_message', timeTitle(nextTime));
+        }
+        return true;
+      }
       window.ApgarUIGetText = t;
       function updateStaticText() {
         document.documentElement.lang = resolvedLocale;
+        syncLanguageFlags();
         document.title = t('page_title');
         document.getElementById('appTitle').textContent = t('page_title');
         document.getElementById('appSubtitle').textContent = t('subtitle');
@@ -785,6 +873,7 @@ body { padding-bottom:0; }
           button.title = t('back_to_top');
         });
         document.getElementById('referencesSummary').textContent = t('reference');
+        document.getElementById('referenceNrpNote').textContent = t('reference_nrp_note');
         document.querySelectorAll('.reference-available').forEach(node => { node.textContent = t('available'); });
         document.querySelectorAll('.reference-access').forEach((node, index) => { node.textContent = t(index === 1 ? 'reference_access_29' : 'reference_access_26'); });
         document.getElementById('legalSummary').textContent = t('legal_title');
@@ -792,6 +881,8 @@ body { padding-bottom:0; }
         document.getElementById('legalContent').textContent = t('legal');
         document.getElementById('developerName').textContent = t('developer');
         document.getElementById('termsServiceText').textContent = t('terms_title');
+        document.getElementById('apgarTimingTitle').textContent = t('timing_title');
+        document.getElementById('apgarTimingClose').textContent = t('timing_close');
       }
 
       const DEFAULT_TEXT = t('default_text');
@@ -810,6 +901,7 @@ body { padding-bottom:0; }
              let recoveryNoticeType = null;
        const outputTotals = new Map();
       const lastCompletedTotals = new Map();
+      let lastAnnouncementTimeIds = [];
       const highlightTimers = new Map();
       let keyboardSelection = null;
       let tabSelection = null;
@@ -1173,6 +1265,7 @@ body { padding-bottom:0; }
       function calculateAllTimes() {
         const previousTotals = new Map(outputTotals);
         const announcements = [];
+        const announcementTimeIds = [];
         applyVisibilityRules();
         updateSelectionColors();
 
@@ -1185,6 +1278,7 @@ body { padding-bottom:0; }
             const previousTotal = previousTotals.get(time.id);
             if (total !== previousTotal && (total != null || previousTotal != null)) {
               announcements.push(t('announcement_template', timeTitle(time), getInterpretationElement(time.id).textContent));
+              announcementTimeIds.push(time.id);
             }
           } else {
             resetTimeOutput(time.id);
@@ -1193,6 +1287,7 @@ body { padding-bottom:0; }
 
         if (announcements.length > 0) {
           DOM.status.textContent = announcements.join(' ');
+          lastAnnouncementTimeIds = announcementTimeIds;
         }
       }
 
@@ -1248,7 +1343,7 @@ body { padding-bottom:0; }
       function showApgarTimingAlert(nextTimeId) {
         const nextTime = TIMES.find(item => item.id === nextTimeId);
         if (!nextTime) return;
-        document.getElementById('apgarTimingMessage').textContent = 'Realize a avaliação do ' + timeTitle(nextTime) + '.';
+        document.getElementById('apgarTimingMessage').textContent = t('timing_message', timeTitle(nextTime));
         document.getElementById('apgarTimingOverlay').hidden = false;
         document.getElementById('apgarTimingClose').focus({preventScroll:true});
         playApgarAudio();
@@ -1321,6 +1416,7 @@ body { padding-bottom:0; }
         outputTotals.clear();
         TIMES.forEach((time) => clearTimeSelections(time.id));
         DOM.status.textContent = '';
+        lastAnnouncementTimeIds = [];
         calculateAllTimes();
                  document.querySelectorAll('select.recovery-invalid').forEach(element=>element.classList.remove('recovery-invalid'));
       }
@@ -1508,6 +1604,14 @@ function handleClearClick() {
       }
 
       function bindEvents() {
+        document.querySelectorAll('.language-flags [data-language]').forEach(button => {
+          button.addEventListener('click', () => {
+            const locale = button.dataset.language;
+            if (applyLocale(locale)) {
+              try { localStorage.setItem(LANGUAGE_STORAGE_KEY, locale); } catch (_) { /* opcional */ }
+            }
+          });
+        });
         document.getElementById('apgarTimingClose').addEventListener('click', dismissApgarTimingAlert);
         DOM.clearButton.addEventListener('click', handleClearClick);
                  document.getElementById('btnVerResumo').addEventListener('click', scrollToSummary);
